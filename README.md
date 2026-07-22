@@ -43,8 +43,8 @@ Each module follows the same layout:
 ```
 
 > **Browsing the results.** The outputs of the Motifs pipeline are committed and
-> browsable under [`Motifs/results/`](Motifs/results/), which has its own
-> [README](Motifs/results/README.md) mapping every directory to the script that
+> browsable under [`Motifs/results/`](Motifs/results/);
+> [`Motifs/README.md`](Motifs/README.md) maps every directory to the script that
 > produced it. `Entropy/results/` and `SatMut/results/` likewise hold their
 > committed figures. Large regenerable intermediates are not committed — see
 > [Data availability](#data-availability).
@@ -55,7 +55,7 @@ read its outputs — start there for anything module-specific:
 | | |
 | --- | --- |
 | [`SatMut/README.md`](SatMut/README.md) | what the empirical-Bayes statistics compute, output naming, reading the logos |
-| [`Motifs/results/README.md`](Motifs/results/README.md) | results tree, script → output map, figure naming conventions |
+| [`Motifs/README.md`](Motifs/README.md) | TF panel, how a scan hit becomes a call, the tile 6/13 grammar bins, results tree |
 | [`Entropy/README.md`](Entropy/README.md) | regions analysed, the SLD entropy decomposition |
 | [`plots/README.md`](plots/README.md) | the three patient-level plotting scripts |
 
@@ -262,7 +262,7 @@ arguments unless you want to override something.
 
 Results are organised into two parallel tracks — `results/isolates/` (all HIV
 isolates) and `results/patients/` (the subset mapping to people with HIV), with
-`results/tf_panel/` shared. See [`Motifs/results/README.md`](Motifs/results/README.md).
+`results/tf_panel/` shared. See [`Motifs/README.md`](Motifs/README.md).
 
 | Step | Script | Purpose | Writes to |
 | --- | --- | --- | --- |
