@@ -3,8 +3,8 @@
 Plot activity distributions (log2FoldChange) per motif grammar for Tile 13.
 
 Inputs expected (produced by 06_tile13_motif_grammar.py):
-  - ../results/motif_counts/tile13_site_presence_fixedbins.tsv
-  - ../results/motif_counts/tile13_site_combination_counts_fixedbins.tsv
+  - ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv
+  - ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv
 And activity metrics:
   - ../data/activity/OL53_run_Jurkat_berkay_activity.tsv
   - ../data/activity/comparison_INFg_vs_Ctrl.tsv
@@ -29,87 +29,87 @@ Behavior
 Usage
 -----
 python 07_tile13_plot_grammar_activity.py \
-  --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_run_Jurkat_berkay_activity.tsv \
   --ifng     ../data/activity/comparison_INFg_vs_Ctrl.tsv \
   --min-n 3 \
   --order-by ifng \
-  --outfig ../results/figures/tile13_grammar_activity_3iso
+  --outfig ../results/isolates/figures/grammar_activity/tile13_grammar_activity_3iso
 
 python 10_plot_patients_activity_variation_tile13.py \
-  --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_T_primaryT_activity.tsv \
-  --variation ../results/patients_variation/activity_vs_variance_activity_variation_metrics.tsv \
+  --variation ../results/patients/activity_variation/primaryT/activity_vs_variance_activity_variation_metrics.tsv \
   --min-n 3 \
   --order-by baseline \
   --baseline-and-variation \
-  --outfig ../results/figures/variation/tile13_grammar_activity_CD4_3iso
+  --outfig ../results/patients/figures/grammar_activity/tile13_grammar_activity_CD4_3iso
 
 
 Paired SP/KLF on/off comparison (F-statistic variation):
 python 10_plot_patients_activity_variation_tile13.py \
-  --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_T_primaryT_activity.tsv \
-  --variation ../results/patients_variation/activity_vs_variance_activity_variation_metrics.tsv \
+  --variation ../results/patients/activity_variation/primaryT/activity_vs_variance_activity_variation_metrics.tsv \
   --variation-metric fstat \
   --baseline-and-variation \
   --pair-sp-only \
   --pair-test brunnermunzel \
   --min-n 3 \
   --order-by baseline \
-  --outfig ../results/figures/variation/tile13_grammar_activity_CD4_pairs
+  --outfig ../results/patients/figures/grammar_activity/tile13_grammar_activity_CD4_pairs
 
 # Welch version:
 python 10_plot_patients_activity_variation_tile13.py \
-  --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_T_primaryT_activity.tsv \
-  --variation ../results/patients_variation/activity_vs_variance_activity_variation_metrics.tsv \
+  --variation ../results/patients/activity_variation/primaryT/activity_vs_variance_activity_variation_metrics.tsv \
   --variation-metric fstat \
   --baseline-and-variation \
   --pair-sp-only \
   --pair-test welch \
   --min-n 3 \
   --order-by baseline \
-  --outfig ../results/figures/variation/tile13_grammar_activity_CD4_pairs_welch
+  --outfig ../results/patients/figures/grammar_activity/tile13_grammar_activity_CD4_pairs_welch
 
 Global SP pooled comparison (2 violins; Brunner–Munzel):
 python 10_plot_patients_activity_variation_tile13.py \
- --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+ --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_T_primaryT_activity.tsv \
-  --variation ../results/patients_variation/activity_vs_variance_activity_variation_metrics.tsv \
+  --variation ../results/patients/activity_variation/primaryT/activity_vs_variance_activity_variation_metrics.tsv \
   --min-n 3 \
   --baseline-and-variation \
   --variation-metric fstat \
-  --outfig ../results/figures/variation/tile13_grammar_activity_CD4_pairs
+  --outfig ../results/patients/figures/grammar_activity/tile13_grammar_activity_CD4_pairs
 # This also writes: *_SPglobal_<metric>.pdf/png
 
 
 
     python 10_plot_patients_activity_variation_tile13_jurkat.py \
-  --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_run_Jurkat_berkay_activity.tsv \
-  --variation ../results/patients_variation_jurkat/activity_vs_variance_activity_variation_metrics.tsv \
+  --variation ../results/patients/activity_variation/jurkat/activity_vs_variance_activity_variation_metrics.tsv \
   --min-n 3 \
   --order-by baseline \
   --baseline-and-variation\
-  --outfig ../results/figures/variation/variation_jurkat/tile13_grammar_activity_CD4_3iso
+  --outfig ../results/patients/figures/grammar_activity/jurkat/tile13_grammar_activity_CD4_3iso
 
 
       python 10_plot_patients_activity_variation_tile13_jurkat.py \
-  --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_run_Jurkat_berkay_activity.tsv \
-  --variation ../results/patients_variation_jurkatinfg/activity_vs_variance_activity_variation_metrics.tsv \
+  --variation ../results/patients/activity_variation/jurkat_ifng/activity_vs_variance_activity_variation_metrics.tsv \
   --min-n 3 \
   --order-by baseline \
   --baseline-and-variation\
-  --outfig ../results/figures/variation/variation_jurkatinfg/tile13_grammar_activity_CD4_3iso
+  --outfig ../results/patients/figures/grammar_activity/jurkat_ifng/tile13_grammar_activity_CD4_3iso
 """
 
 from __future__ import annotations
@@ -1134,8 +1134,8 @@ def plot_grammars_with_activity(
 
 def main():
     p = argparse.ArgumentParser(description='Plot activity violins per motif grammar with 4-slot grammar glyphs (Tile 13)')
-    p.add_argument('--presence', default='../results/motif_counts/tile13_site_presence_fixedbins.tsv')
-    p.add_argument('--counts',   default='../results/motif_counts/tile13_site_combination_counts_fixedbins.tsv')
+    p.add_argument('--presence', default='../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv')
+    p.add_argument('--counts',   default='../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv')
     p.add_argument('--baseline', default='../data/activity/OL53_run_Jurkat_berkay_activity.tsv')
     p.add_argument('--ifng',     default='../data/activity/comparison_INFg_vs_Ctrl.tsv')
     p.add_argument('--clades',   default='../data/clades.tsv')
@@ -1143,7 +1143,7 @@ def main():
                    help='TSV with per-tile variation metrics (must include ID and sd_ftrend).')
     p.add_argument('--min-n', type=int, default=10)
     p.add_argument('--order-by', choices=['baseline','ifng'], default='baseline', help='Order grammars by median activity of this condition')
-    p.add_argument('--outfig', default='../results/figures/tile13_grammar_activity')
+    p.add_argument('--outfig', default='../results/isolates/figures/grammar_activity/tile13_grammar_activity')
     p.add_argument('--baseline-only', action='store_true',
                    help='Plot only baseline violins (no IFNg panel).')
     p.add_argument('--baseline-and-variation', action='store_true',

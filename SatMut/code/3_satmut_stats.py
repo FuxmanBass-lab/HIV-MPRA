@@ -126,6 +126,10 @@ for effects_file in sorted(IN_DIR.glob("*_satmut_effects.tsv")):
     eff2 = eff2.merge(ref_df, on=["__base","cell_type"], how="left")
 
     # === Empirical Bayes priors (match R two-step: IQR and 5–95%) ===
+    # NOTE: this is built by iterating the groupby explicitly rather than via
+    # `groupby(...).apply(...)`, whose handling of grouping columns and of the
+    # resulting index changed across pandas 1.x/2.x/3.x. The explicit loop is
+    # numerically identical and behaves the same on every supported pandas.
     def calc_priors(g):
         vals = pd.to_numeric(g["log2FoldChange"], errors="coerce").dropna()
         out = {}
@@ -155,14 +159,16 @@ for effects_file in sorted(IN_DIR.glob("*_satmut_effects.tsv")):
             out["prior_sigmasq"] = float(vals.var(ddof=1)) if n > 1 else np.nan
             out["prior_mu_full"] = out["prior_mu"]
             out["prior_sigmasq_full"] = out["prior_sigmasq"]
-        return pd.Series(out)
+        return out
 
-    priors = (src_df.groupby(["__base","cell_type"], as_index=False)
-                    .apply(calc_priors)
-                    .reset_index()
-                    .rename(columns={"__base":"__base_dup"}))
-    if "__base_dup" in priors.columns and "__base" not in priors.columns:
-        priors = priors.rename(columns={"__base_dup":"__base"})
+    priors = pd.DataFrame(
+        [
+            {"__base": base, "cell_type": ct, **calc_priors(g)}
+            for (base, ct), g in src_df.groupby(["__base", "cell_type"], sort=False)
+        ],
+        columns=["__base", "cell_type", "n_obs",
+                 "prior_mu", "prior_sigmasq", "prior_mu_full", "prior_sigmasq_full"],
+    )
     eff2 = eff2.merge(priors, on=["__base","cell_type"], how="left")
 
     # Posterior means (IQR prior and 5–95 prior), mirror R

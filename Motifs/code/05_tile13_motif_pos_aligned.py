@@ -8,8 +8,8 @@ reference axis.
 
 Inputs (defaults)
 -----------------
-- Hits: ../results/motif_counts/tile13.hits.tsv
-- Reference/query sequences: ../data/ref_seqs.tsv (columns: tile_id, Target_sequence, Query_sequence)
+- Hits: ../results/isolates/motif_counts/tile_13.hits.tsv
+- Reference/query sequences: ../data/ref_seqs_all.tsv (columns: tile_id, Target_sequence, Query_sequence)
 
 Behavior
 --------
@@ -17,7 +17,7 @@ Behavior
 - Uses only deduplicated sites by default (`dedup_kept == True`); pass `--all-hits` to include all.
 - Per isolate, performs global alignment (Needleman–Wunsch) of Query → Target for Tile 13
   and lifts hit start/end from query coordinates to **reference coordinates**.
-- Writes the lifted hits as `<hits>.aligned.tsv` (e.g., tile13.hits.aligned.tsv) next to the input.
+- Writes the lifted hits as `<hits>.aligned.tsv` (e.g., tile_13.hits.aligned.tsv) next to the input.
 - Computes motif midpoint = (start + end) / 2 on the **reference** axis.
 - Determines the x‑axis bounds from the aligned reference length (not assumed 200 bp).
 - Produces two figure files in `--outdir`:
@@ -28,14 +28,14 @@ Behavior
 Usage
 -----
     python 05_tile13_motif_pos_aligned.py \
-        --hits   ../results/motif_counts/tile_13.hits.tsv \
-        --outdir ../results/figures/tile13_positions \
+        --hits   ../results/isolates/motif_counts/tile_13.hits.tsv \
+        --outdir ../results/isolates/figures/motif_positions/tile13 \
         --bin    2 \
         [--counts] [--all-hits]
 
         python 05_tile13_motif_pos_aligned.py \
-        --hits ../results/motif_counts_patients/tile_13.hits.tsv \
-        --outdir ../results/figures_patients/tile13_positions \
+        --hits ../results/patients/motif_counts/tile_13.hits.tsv \
+        --outdir ../results/patients/figures/motif_positions/tile13 \
         --bin 2
 
 
@@ -365,9 +365,9 @@ def plot_range_coverage_multi(
 
 def main():
     ap = argparse.ArgumentParser(description="Plot IRF_x2, IRF_x3, E2F, and SP/KLF position distributions for tile 13")
-    ap.add_argument("--hits", type=str, default="../results/motif_counts/tile13.hits.tsv",
+    ap.add_argument("--hits", type=str, default="../results/isolates/motif_counts/tile_13.hits.tsv",
                     help="Path to tile13 hits tsv")
-    ap.add_argument("--outdir", type=str, default="../results/figures/tile13_positions",
+    ap.add_argument("--outdir", type=str, default="../results/isolates/figures/motif_positions/tile13",
                     help="Output directory for figures")
     ap.add_argument("--bin", type=float, default=2.0, help="Histogram bin width in bp")
     ap.add_argument("--counts", action="store_true", help="Plot counts instead of density")

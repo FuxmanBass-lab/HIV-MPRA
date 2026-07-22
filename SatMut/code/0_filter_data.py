@@ -3,8 +3,9 @@
 import pandas as pd
 from pathlib import Path
 
-RAW_DIR = Path("../data/raw")
-OUT_DIR = Path("../data/filtered")
+BASE_DIR = Path(__file__).resolve().parent
+RAW_DIR = BASE_DIR.parent / "data" / "raw"
+OUT_DIR = BASE_DIR.parent / "data" / "filtered"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 def out_name_for(p: Path) -> Path:

@@ -3,7 +3,7 @@
 Plot position distributions of NFKB/REL and SP/KLF motif hits for Tile 6
 on a 0–200 bp axis using the deduplicated hits table.
 
-Input (default): ../results/motif_counts/tile6.hits.tsv
+Input (default): ../results/isolates/motif_counts/tile_6.hits.tsv
 
 Behavior:
 - Filters to `tile_6` rows only.
@@ -18,13 +18,13 @@ Behavior:
 
 Usage:
     python 05_tile6_motif_pos_aligned.py \
-        --hits ../results/motif_counts/tile_6.hits.tsv \
-        --outdir ../results/figures/tile_6_positions \
+        --hits ../results/isolates/motif_counts/tile_6.hits.tsv \
+        --outdir ../results/isolates/figures/motif_positions/tile6 \
         --bin 2
 
     python 05_tile6_motif_pos_aligned.py \
-        --hits ../results/motif_counts_patients/tile_6.hits.tsv \
-        --outdir ../results/figures_patients/tile6_positions \
+        --hits ../results/patients/motif_counts/tile_6.hits.tsv \
+        --outdir ../results/patients/figures/motif_positions/tile6 \
         --bin 2
 
 Notes:
@@ -366,9 +366,9 @@ def plot_range_coverage(
 
 def main():
     ap = argparse.ArgumentParser(description="Plot NFKB/REL and SP/KLF position distributions for tile 6")
-    ap.add_argument("--hits", type=str, default="../results/motif_counts/tile6.hits.tsv",
+    ap.add_argument("--hits", type=str, default="../results/isolates/motif_counts/tile_6.hits.tsv",
                     help="Path to tile6 hits tsv")
-    ap.add_argument("--outdir", type=str, default="../results/figures/tile6_positions",
+    ap.add_argument("--outdir", type=str, default="../results/isolates/figures/motif_positions/tile6",
                     help="Output directory for figures")
     ap.add_argument("--bin", type=float, default=2.0, help="Histogram bin width in bp")
     ap.add_argument("--counts", action="store_true", help="Plot counts instead of density")

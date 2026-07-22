@@ -6,7 +6,7 @@ Plot variation between four replicates (patients) as a function of activity.
 Usage:
   python 10_patients_activity_variation.py \
       -i ../data/activity/OL53_T_primaryT_activity_withreplicates.tsv \
-      -o ../results/patients_variation/activity_vs_variance --base-id-reps 3
+      -o ../results/patients/activity_variation/primaryT/activity_vs_variance --base-id-reps 3
 
 Notes:
   - The script expects a column called 'ID' and four per-patient

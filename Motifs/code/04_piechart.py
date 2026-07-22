@@ -11,15 +11,15 @@ showing the distribution of motif counts for that TF within that clade (slices f
 0 motifs, 1 motif, 2 motifs, ... up to the global maximum observed for that tile).
 
 One figure is produced per tile, saved as both PDF and PNG (300 dpi) under:
-    ../results/figures/pies/tile_<tile>_tf_pies.(pdf|png)
+    ../results/isolates/figures/clade_pies/tile_<tile>_tf_pies.(pdf|png)
 
 Usage examples:
     python 04_piechart.py --tiles 6 9 11 13
-    python code/04_piechart.py --tiles 6 --outdir ../results/figures/pies
+    python code/04_piechart.py --tiles 6 --outdir ../results/isolates/figures/clade_pies
 
 Notes:
-- The script tolerates either `../results/motif_counts/tile_<n>.counts.tsv` (plural)
-  or `../results/motif_count/tile_<n>.counts.tsv` (singular) on disk.
+- The script tolerates either `../results/isolates/motif_counts/tile_<n>.counts.tsv` (plural)
+  or `../results/isolates/motif_counts/tile_<n>.counts.tsv` (singular) on disk.
 - The `clades.tsv` file must have columns: tile_id, Clade. The isolate accession is
   parsed from `tile_id` as the suffix after the last underscore, e.g.,
   `HIV-1:REJO:250:-_OK532808.1` -> `OK532808.1`.
@@ -77,8 +77,8 @@ def normalize_tf_name(tf: str) -> str:
 def find_counts_path(tile: int) -> Path:
     """Return an existing path for the tile counts file, trying plural then singular."""
     candidates = [
-        Path(f"../results/motif_counts/tile_{tile}.counts.tsv"),
-        Path(f"../results/motif_count/tile_{tile}.counts.tsv"),
+        Path(f"../results/isolates/motif_counts/tile_{tile}.counts.tsv"),
+        Path(f"../results/isolates/motif_counts/tile_{tile}.counts.tsv"),
     ]
     for p in candidates:
         if p.exists():
@@ -331,7 +331,7 @@ def main():
     parser.add_argument(
         "--outdir",
         type=str,
-        default="../results/figures/pies",
+        default="../results/isolates/figures/clade_pies",
         help="Output directory for figures",
     )
     args = parser.parse_args()

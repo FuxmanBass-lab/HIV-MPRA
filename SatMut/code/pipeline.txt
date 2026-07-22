@@ -1,21 +1,35 @@
+# =============================================================================
+# SatMut pipeline — execution order
+#
+# WORKING DIRECTORY
+#   Steps 1-4 (0_ .. 3_) resolve all paths relative to the script file, so they
+#   can be launched from anywhere.
+#   Steps 5-6 (4_logos_lolipop.py, 5_logos_other.py) are driven entirely by CLI
+#   arguments; the commands below use paths relative to SatMut/, so run them
+#   from the SatMut/ directory.
+#
+# Expected inputs live in SatMut/data/raw/ and SatMut/data/metadata/ —
+# see SatMut/data/README.md for the required files and their column schema.
+# =============================================================================
+
 # step1: filter data
 
-cd code
-python 0_filter_data.py
+cd SatMut
+python code/0_filter_data.py
 
 
 # step2: include mutation and sequence information
 
-python 1_infer_mutation.py
+python code/1_infer_mutation.py
 
 
 # step3: calculate delta activity
-python 2_delta_activity.py
+python code/2_delta_activity.py
 
 
 # step3: calculate stats
 
-python3 3_satmut_stats.py
+python3 code/3_satmut_stats.py
 
 # step4: logos in two modes: effect and information
 
@@ -140,7 +154,7 @@ python code/4_logos_lolipop.py \
     --agg mean \
     --temperature 1.0 \
     --out-dir results/logos_ic \
-    --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \ 
+    --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
     --cell-type JurkatStim
 
   python code/5_logos_other.py --mode ic \

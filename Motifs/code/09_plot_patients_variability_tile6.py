@@ -19,8 +19,8 @@ Output: a heatmap-like figure where:
   to how many isolates had each signature.
 
 python3 09_plot_patients_variability_tile6.py \
-    ../results/patients_variability/patient_tile6_signature_counts.tsv \
-    -o ../results/patients_variability/patient_tile6_variation.pdf
+    ../results/patients/figures/grammar_variability/patient_tile6_signature_counts.tsv \
+    -o ../results/patients/figures/grammar_variability/patient_tile6_variation.pdf
 
 """
 

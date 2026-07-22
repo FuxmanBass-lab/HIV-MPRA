@@ -1,0 +1,34 @@
+# Conda environment for all analyses in this repository
+# (SatMut/, Motifs/, Entropy/ and plots/).
+#
+#   conda env create -f environment.yml
+#   conda activate mpra-env
+#
+# Versions are pinned to those used to produce the results in the manuscript.
+# See environment.lock.yml for a fully-resolved (version + build string)
+# linux-64 lockfile.
+name: mpra-env
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10.19
+  # --- core scientific stack ---
+  - pandas=2.3.3
+  - numpy=2.2.6
+  - scipy=1.15.2            # SatMut/code/3_satmut_stats.py, Motifs 08_/10_ scripts
+  - matplotlib=3.9.1
+  - seaborn=0.13.2
+  # --- sequence handling ---
+  - biopython=1.86
+  - mafft=7.525             # plots/code/03_PWH_seq_align.py
+  # --- motif logos ---
+  - logomaker=0.8.6         # SatMut/code/4_logos_lolipop.py, 5_logos_other.py
+  # --- misc ---
+  - requests=2.32.3         # Motifs/code/00_download_genomes.py
+#
+# NOTE: the MEME Suite (which provides `fimo`, required by
+# Motifs/code/02_motif_scans.py --use_fimo) is deliberately NOT listed here.
+# Its dependency on an older icu is not co-installable with this stack, so it
+# lives in its own environment: see environment-meme.yml and the "Environment
+# setup" section of the top-level README.md.

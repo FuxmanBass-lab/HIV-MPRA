@@ -30,10 +30,10 @@ Usage
 -----
 python 08_scatter_IRF_IFNg.py \
   --activity ../data/activity/comparison_INFg_vs_Ctrl.tsv \
-  --hits     ../results/motif_counts/tile_13.hits.aligned.tsv \
+  --hits     ../results/isolates/motif_counts/tile_13.hits.aligned.tsv \
   --tile 13 \
   --family IRF_x3 \
-  --out    ../results/figures/tile13_IRFx3_vs_IFNg
+  --out    ../results/isolates/figures/irf_activity/tile13_IRFx3_vs_IFNg
 
 Notes
 -----
@@ -148,7 +148,7 @@ def main():
     ap.add_argument("--family",   type=str, default="IRF_x3", help="Motif family to measure (default: IRF_x3)")
     ap.add_argument("--agg",      type=str, default="max", choices=["max","mean","median"], help="Aggregate score per isolate")
     ap.add_argument("--all-hits", action="store_true", help="Use all hits (ignore dedup_kept if present)")
-    ap.add_argument("--out",      type=str, default="../results/figures/tile13_IRFx3_vs_activity", help="Output prefix for figure")
+    ap.add_argument("--out",      type=str, default="../results/isolates/figures/irf_activity/tile13_IRFx3_vs_activity", help="Output prefix for figure")
     args = ap.parse_args()
 
     act = load_activity(Path(args.activity), args.tile)

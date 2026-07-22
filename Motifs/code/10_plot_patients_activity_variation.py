@@ -3,8 +3,8 @@
 Plot activity distributions (log2FoldChange) per motif grammar for Tile 6.
 
 Inputs expected (produced by 06_tile6_motif_grammar.py):
-  - ../results/motif_counts/tile6_site_presence_fixedbins.tsv
-  - ../results/motif_counts/tile6_site_combination_counts_fixedbins.tsv
+  - ../results/isolates/motif_grammar/tile6_site_presence_fixedbins.tsv
+  - ../results/isolates/motif_grammar/tile6_site_combination_counts_fixedbins.tsv
 And activity metrics:
   - ../data/activity/OL53_run_Jurkat_berkay_activity.tsv
   - ../data/activity/comparison_StimJurkat_vs_Jurkat_berkay.tsv
@@ -29,24 +29,24 @@ Behavior
 Usage
 -----
 python 07_tile6_plot_grammar_activity.py \
-  --presence ../results/motif_grammar/tile6_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile6_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile6_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile6_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_run_Jurkat_berkay_activity.tsv \
   --stim     ../data/activity/comparison_StimJurkat_vs_Jurkat_berkay.tsv \
   --tnf      ../data/activity/comparison_TNF_vs_Ctrl.tsv \
   --min-n 3 \
   --order-by stim \
-  --outfig ../results/figures/tile6_grammar_activity_3iso
+  --outfig ../results/isolates/figures/grammar_activity/tile6_grammar_activity_3iso
 
 python 10_plot_patients_activity_variation.py \
-  --presence ../results/motif_grammar/tile6_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile6_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile6_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile6_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_T_primaryT_activity.tsv \
-  --variation ../results/patients_variation/activity_vs_variance_activity_variation_metrics.tsv \
+  --variation ../results/patients/activity_variation/primaryT/activity_vs_variance_activity_variation_metrics.tsv \
   --min-n 3 \
   --order-by baseline \
   --baseline-and-variation\
-  --outfig ../results/figures/variation/tile6_grammar_activity_CD4_3iso
+  --outfig ../results/patients/figures/grammar_activity/tile6_grammar_activity_CD4_3iso
 """
 from __future__ import annotations
 import argparse
@@ -843,8 +843,8 @@ def plot_grammars_with_activity(
 
 def main():
     p = argparse.ArgumentParser(description='Plot activity violins per motif grammar with 7-slot grammar glyphs (Tile 6)')
-    p.add_argument('--presence', default='../results/motif_counts/tile6_site_presence_fixedbins.tsv')
-    p.add_argument('--counts',   default='../results/motif_counts/tile6_site_combination_counts_fixedbins.tsv')
+    p.add_argument('--presence', default='../results/isolates/motif_grammar/tile6_site_presence_fixedbins.tsv')
+    p.add_argument('--counts',   default='../results/isolates/motif_grammar/tile6_site_combination_counts_fixedbins.tsv')
     p.add_argument('--baseline', default='../data/activity/OL53_run_Jurkat_berkay_activity.tsv')
     p.add_argument('--stim',     default='../data/activity/comparison_StimJurkat_vs_Jurkat_berkay.tsv')
     p.add_argument('--tnf',      default='../data/activity/comparison_TNF_vs_Ctrl.tsv')
@@ -853,7 +853,7 @@ def main():
     p.add_argument('--order-by', choices=['stim','baseline','tnf','variation'],
                   default='stim',
                   help='Order grammars by median activity (stim/baseline/tnf) or by median log10(sd_Ftrend)')
-    p.add_argument('--outfig', default='../results/figures/tile6_grammar_activity')
+    p.add_argument('--outfig', default='../results/isolates/figures/grammar_activity/tile6_grammar_activity')
     p.add_argument('--baseline-only', action='store_true',
                   help='Plot only baseline violins (no Stim/TNF panels).')
     p.add_argument('--variation', default=None,

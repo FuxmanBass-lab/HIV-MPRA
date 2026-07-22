@@ -6,8 +6,8 @@ Usage:
   python 00_PWMs.py \
     --meme ../data/jaspar2024_human_core.meme \
     --tfs  ../data/TFs.tsv \
-    --out-meme ../results/jaspar_panel.meme \
-    --out-pdf  ../results/jaspar_panel_logos.pdf \
+    --out-meme ../results/tf_panel/jaspar_panel.meme \
+    --out-pdf  ../results/tf_panel/jaspar_panel_logos.pdf \
     [--bg A 0.362054 C 0.176903 G 0.239302 T 0.221741]
 
 Notes

@@ -37,8 +37,8 @@ We COLLAPSE site1 + site2 → 4 rows total:
               else → absent
 
 python3 09_plot_patients_variability_tile13.py \
-    ../results/patients_variability/patient_tile13_signature_counts.tsv \
-    -o ../results/patients_variability/patient_tile13_variation.pdf
+    ../results/patients/figures/grammar_variability/patient_tile13_signature_counts.tsv \
+    -o ../results/patients/figures/grammar_variability/patient_tile13_variation.pdf
 """
 
 import argparse

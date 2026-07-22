@@ -20,6 +20,9 @@ What’s new / key guarantees
 - **Precedence‑aware exclusivity across families** (`--family_*`): for overlapping loci within an isolate/tile,
   keep exactly one family by: precedence → higher rel_score → shorter motif → earlier start.
 - **Optional BH‑FDR** (`--q_thresh`): Benjamini–Hochberg q‑values computed per isolate/tile over kept hits.
+- **Minimum FIMO score** (`--min_fimo_score`, default **10.0**): in `--use_fimo` mode a hit is kept only if its
+  FIMO log‑likelihood‑ratio score is ≥ this value, *in addition to* passing `--p_thresh` and `--q_thresh`.
+  10.0 is the value used for the analyses reported in the manuscript. Pass `--min_fimo_score -inf` to disable.
 
 Inputs
 ------
@@ -55,6 +58,7 @@ Notes
 - MEME parsing is text‑only; no Biopython required. PSSM log‑odds use the **fixed background** above.
 - Precedence exclusivity ensures **one family per site**; adjust `--family_*` to tune overlap strictness.
 - To enable FDR, set a finite `--q_thresh` (e.g., 0.1). In FIMO mode we read per-position q-values (or compute BH from p-values); in fallback mode you can enable empirical p-values (`--shuffles`) and BH-FDR is then applied.
+- `--min_fimo_score` applies only to `--use_fimo` mode; the in-script fallback scanner is gated by `--rel_score` instead.
 """
 
 from __future__ import annotations
@@ -84,6 +88,13 @@ FIXED_BG = {
     'G': 0.239302,
     'T': 0.221741,
 }
+
+# -------------------------
+# Minimum FIMO log-likelihood-ratio score retained in FIMO mode.
+# Applied in addition to --p_thresh / --q_thresh; exposed via --min_fimo_score.
+# This is the value used for the analyses reported in the manuscript.
+# -------------------------
+DEFAULT_MIN_FIMO_SCORE = 10.0
 
 # -------------------------
 # FASTA utilities (dependency-light)
@@ -264,9 +275,13 @@ def run_fimo_on_tile(fimo_bin: str, meme_path: Path, fasta_path: Path, bg: Dict[
 def fimo_rows_to_hits(rows: List[Dict[str,str]], tile_name: str,
                       gene_to_families: Dict[str,Set[str]],
                       composites: Dict[str,Set[str]],
-                      p_thresh: float, q_thresh: float) -> Tuple[List[dict], List[dict]]:
+                      p_thresh: float, q_thresh: float,
+                      min_fimo_score: float = DEFAULT_MIN_FIMO_SCORE) -> Tuple[List[dict], List[dict]]:
     """Convert FIMO rows into (per_tf_hits, composite_hits) used by the pipeline.
-    Filters by score >= 10 and per-position p/q. Uses -log10(p) as a sortable proxy for rel_score.
+
+    Filters by FIMO log-likelihood ratio score >= ``min_fimo_score`` (see
+    ``--min_fimo_score``) *in addition to* the per-position p/q thresholds.
+    Uses -log10(p) as a sortable proxy for rel_score.
     """
     per_tf_hits: List[dict] = []
     composite_hits: List[dict] = []
@@ -298,7 +313,7 @@ def fimo_rows_to_hits(rows: List[Dict[str,str]], tile_name: str,
         matched = (r.get('matched_sequence') or r.get('match') or '').upper()
 
         # per-position filters: score, p, q
-        if llr < 10.0:
+        if llr < min_fimo_score:
             continue
         if p_thresh < 1.0 and pval > p_thresh:
             continue
@@ -797,6 +812,7 @@ def process_tile_fasta(
     q_thresh: float,
     fimo_rows: List[Dict[str,str]] | None = None,
     fimo_mode: bool = False,
+    min_fimo_score: float = DEFAULT_MIN_FIMO_SCORE,
 ) -> pd.DataFrame:
     """Scan one tile FASTA across all isolates; return a counts DataFrame.
     Rows: isolate accession (header up to first '|'); Cols: provided families list.
@@ -837,7 +853,7 @@ def process_tile_fasta(
 
         if fimo_mode:
             rows_iso = fimo_by_isolate.get(isolate, [])
-            per_tf_hits, composite_hits = fimo_rows_to_hits(rows_iso, tile_fa.stem, gene_to_families, composites, p_thresh, q_thresh)
+            per_tf_hits, composite_hits = fimo_rows_to_hits(rows_iso, tile_fa.stem, gene_to_families, composites, p_thresh, q_thresh, min_fimo_score)
         else:
             # existing in-script scanning path (kept as fallback)
             valid_genes: Set[str] = set().union(*family_to_genes.values())
@@ -978,8 +994,8 @@ def main():
     p = argparse.ArgumentParser(description="Family-aware motif scanning (per-hit assignment; no cross-hit merging)")
     p.add_argument("--meme", required=True, help="Path to MEME text motif file (e.g., JASPAR core)")
     p.add_argument("--tfs", required=True, help="Path to TF family mapping TSV (family\tTFs)")
-    p.add_argument("--tiles_dir", default="results/tiles", help="Directory containing tile_*.fasta files")
-    p.add_argument("--outdir", default="results/motif_counts", help="Output directory for count matrices and hits TSVs")
+    p.add_argument("--tiles_dir", default="results/isolates/tiles", help="Directory containing tile_*.fasta files")
+    p.add_argument("--outdir", default="results/isolates/motif_counts", help="Output directory for count matrices and hits TSVs")
     p.add_argument("--precedence", default="../data/family_precedence.tsv", help="TSV with columns family,priority for exclusivity precedence")
     p.add_argument("--composites", default="../data/family_composites.tsv", help="TSV with columns meta_family,members to collapse heterodimers")
     p.add_argument("--rel_score", type=float, default=0.90, help="Minimum relative PSSM score [0-1]")
@@ -1008,6 +1024,10 @@ def main():
                help='Use external FIMO to obtain per-position log-likelihood scores and p/q-values; skips in-script scanning and empirical shuffles.')
     p.add_argument('--fimo_bin', default='fimo',
                 help='Path to the FIMO executable (default: fimo).')
+    p.add_argument('--min_fimo_score', type=float, default=DEFAULT_MIN_FIMO_SCORE,
+                help='Minimum FIMO log-likelihood-ratio score to retain a hit in --use_fimo mode. '
+                     'Applied IN ADDITION to --p_thresh/--q_thresh. Set to -inf to disable. '
+                     f'Default: {DEFAULT_MIN_FIMO_SCORE} (the value used for the published analyses).')
     args = p.parse_args()
 
     meme_path = Path(args.meme)
@@ -1064,7 +1084,8 @@ def main():
             p_thresh=args.p_thresh,
             q_thresh=args.q_thresh,
             fimo_rows=fimo_rows,
-            fimo_mode=args.use_fimo
+            fimo_mode=args.use_fimo,
+            min_fimo_score=args.min_fimo_score,
         )
         df.to_csv(outdir / f"{tile}.counts.tsv", sep='\t')
         print(f"[motif_scans] Wrote {outdir / f'{tile}.counts.tsv'} ({df.shape[0]} isolates x {df.shape[1]} families)")

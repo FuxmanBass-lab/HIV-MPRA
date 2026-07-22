@@ -3,8 +3,8 @@
 Plot activity distributions (log2FoldChange) per motif grammar for Tile 13.
 
 Inputs expected (produced by 06_tile13_motif_grammar.py):
-  - ../results/motif_counts/tile13_site_presence_fixedbins.tsv
-  - ../results/motif_counts/tile13_site_combination_counts_fixedbins.tsv
+  - ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv
+  - ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv
 And activity metrics:
   - ../data/activity/OL53_run_Jurkat_berkay_activity.tsv
   - ../data/activity/comparison_INFg_vs_Ctrl.tsv
@@ -29,22 +29,22 @@ Behavior
 Usage
 -----
 python 07_tile13_plot_grammar_activity.py \
-  --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_run_Jurkat_berkay_activity.tsv \
   --ifng     ../data/activity/comparison_INFg_vs_Ctrl.tsv \
   --min-n 3 \
   --order-by ifng \
-  --outfig ../results/figures/tile13_grammar_activity_3iso
+  --outfig ../results/isolates/figures/grammar_activity/tile13_grammar_activity_3iso
 
 python 07_tile13_plot_grammar_activity.py \
-  --presence ../results/motif_grammar/tile13_site_presence_fixedbins.tsv \
-  --counts   ../results/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
+  --presence ../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv \
+  --counts   ../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv \
   --baseline ../data/activity/OL53_T_primaryT_activity.tsv \
   --min-n 3 \
   --order-by baseline \
   --baseline-only \
-  --outfig ../results/figures/tile13_grammar_activity_CD4_3iso
+  --outfig ../results/isolates/figures/grammar_activity/tile13_grammar_activity_CD4_3iso
 """
 from __future__ import annotations
 import argparse
@@ -442,14 +442,14 @@ def plot_grammars_with_activity(
 
 def main():
     p = argparse.ArgumentParser(description='Plot activity violins per motif grammar with 4-slot grammar glyphs (Tile 13)')
-    p.add_argument('--presence', default='../results/motif_counts/tile13_site_presence_fixedbins.tsv')
-    p.add_argument('--counts',   default='../results/motif_counts/tile13_site_combination_counts_fixedbins.tsv')
+    p.add_argument('--presence', default='../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv')
+    p.add_argument('--counts',   default='../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv')
     p.add_argument('--baseline', default='../data/activity/OL53_run_Jurkat_berkay_activity.tsv')
     p.add_argument('--ifng',     default='../data/activity/comparison_INFg_vs_Ctrl.tsv')
     p.add_argument('--clades',   default='../data/clades.tsv')
     p.add_argument('--min-n', type=int, default=10)
     p.add_argument('--order-by', choices=['baseline','ifng'], default='baseline', help='Order grammars by median activity of this condition')
-    p.add_argument('--outfig', default='../results/figures/tile13_grammar_activity')
+    p.add_argument('--outfig', default='../results/isolates/figures/grammar_activity/tile13_grammar_activity')
     p.add_argument('--baseline-only', action='store_true',
                    help='Plot only baseline violins (no IFNg panel).')
     args = p.parse_args()

@@ -49,13 +49,13 @@ def id_to_m0(id_str: str) -> str | None:
         return None
     return id_str[:idx] + ":m0"
 
-IN_DIR = Path("../data/filtered")
-OUT_DIR = Path("../data/complete")  # write next to inputs with a suffix
+IN_DIR = BASE_DIR.parent / "data" / "filtered"
+OUT_DIR = BASE_DIR.parent / "data" / "complete"  # write next to inputs with a suffix
 
 # Regex for IDs ending with mutation info
 # Examples:
-#   Herpesvirus:Epstein_Barr_Virus:1602:+:mA192G  => REF=A, POS=192, ALT=G
-#   HIV-1:CH058:X_Modified:m0                     => reference (no mutation)
+#   HIV-1:HXB2:6:+:mA192G       => REF=A, POS=192, ALT=G
+#   HIV-1:CH058:X_Modified:m0   => reference (no mutation)
 MUT_RE = re.compile(r":m([ACGT])([0-9]+)([ACGT])$")
 REF_RE = re.compile(r":m0$")
 

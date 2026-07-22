@@ -1,0 +1,20 @@
+# Separate environment providing the MEME Suite (`fimo`), used by
+# Motifs/code/02_motif_scans.py in --use_fimo mode.
+#
+# MEME pins an older `icu` than the rest of the analysis stack, so the two are
+# not co-installable in a single environment. Create this one alongside
+# environment.yml and point the pipeline at its `fimo`:
+#
+#   conda env create -f environment-meme.yml
+#   export FIMO_BIN="$(conda run -n mpra-meme which fimo)"
+#   cd Motifs/code && bash run.sh
+#
+# If your cluster already provides MEME as an environment module
+# (e.g. `module load meme/5.5.5`), you do not need this file at all --
+# Motifs/code/run.sh will find `fimo` on PATH automatically.
+name: mpra-meme
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - meme=5.5.5

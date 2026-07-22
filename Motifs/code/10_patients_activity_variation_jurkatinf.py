@@ -6,7 +6,7 @@ Plot variation between four replicates (patients) as a function of activity.
 Usage:
   python 10_patients_activity_variation_jurkatinf.py \
       -i ../data/activity/OL53_retro_Jurkat_infg_activity_withreplicates.tsv \
-      -o ../results/patients_variation_jurkatinfg/activity_vs_variance --base-id-reps 3
+      -o ../results/patients/activity_variation/jurkat_ifng/activity_vs_variance --base-id-reps 3
 
 Notes:
   - The script expects a column called 'ID' and four per-patient

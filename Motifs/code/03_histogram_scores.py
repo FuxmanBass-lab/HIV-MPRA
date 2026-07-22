@@ -4,8 +4,8 @@ Histogram per TF (motif/gene/family) from a TSV file.
 
 Example:
   python 03_histogram_scores.py \
-    --tsv ../results/motif_counts/tile_6.hits.tsv \
-    --outdir ../figures/hist_by_tf \
+    --tsv ../results/isolates/motif_counts/tile_6.hits.tsv \
+    --outdir ../results/isolates/figures/score_histograms \
     --value-column score \
     --group-by gene \
     --bins 30 \

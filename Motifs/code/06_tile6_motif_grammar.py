@@ -15,7 +15,7 @@ Bins (bp on the reference axis):
 
 Logic
 -----
-- Reads the aligned hits file (default: ../results/motif_counts/tile6.hits.aligned.tsv)
+- Reads the aligned hits file (default: ../results/isolates/motif_counts/tile_6.hits.aligned.tsv)
 - Filters to tile_6 and (by default) deduplicated hits (dedup_kept==True). Use
   --all-hits to include everything.
 - Assigns each hit to a site **by midpoint** ("pos") falling inside a bin.
@@ -29,12 +29,12 @@ Logic
     2) tile6_site_combination_counts_fixedbins.tsv — counts per combination
 
 python3 06_tile6_motif_grammar.py \
-  --aligned ../results/motif_counts/tile_6.hits.aligned.tsv \
-  --outdir ../results/motif_grammar
+  --aligned ../results/isolates/motif_counts/tile_6.hits.aligned.tsv \
+  --outdir ../results/isolates/motif_grammar
 
 python3 06_tile6_motif_grammar.py \
-  --aligned ../results/motif_counts_patients/tile_6.hits.aligned.tsv \
-  --outdir ../results/motif_grammar_patients
+  --aligned ../results/patients/motif_counts/tile_6.hits.aligned.tsv \
+  --outdir ../results/patients/motif_grammar
 """
 
 from __future__ import annotations
@@ -94,9 +94,9 @@ def family_presence_by_isolate(df: pd.DataFrame, fam: str, bins: list[tuple[floa
 
 def main():
     ap = argparse.ArgumentParser(description="Tile 6: count NFKB/REL and SP/KLF site combinations (fixed bins, aligned hits)")
-    ap.add_argument("--aligned", type=str, default="../results/motif_counts/tile6.hits.aligned.tsv",
+    ap.add_argument("--aligned", type=str, default="../results/isolates/motif_counts/tile_6.hits.aligned.tsv",
                     help="Aligned hits TSV (with reference coordinates)")
-    ap.add_argument("--outdir", type=str, default="../results/motif_counts",
+    ap.add_argument("--outdir", type=str, default="../results/isolates/motif_counts",
                     help="Where to write output TSVs")
     ap.add_argument("--all-hits", action="store_true", help="Use all hits (default: dedup_kept==True only)")
     args = ap.parse_args()
