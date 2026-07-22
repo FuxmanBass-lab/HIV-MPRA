@@ -2,7 +2,7 @@
 
 Analysis code for the manuscript:
 
-> **Extensive variation in HIV transcriptional regulation mechanisms across thousands of isolates**
+> **Cis-regulatory architecture shapes HIV transcription within individuals and across global viral diversity**
 
 This repository contains the four analysis modules used to produce the figures
 and statistics reported in the paper. Everything here operates on processed MPRA
