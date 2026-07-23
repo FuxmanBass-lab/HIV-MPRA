@@ -43,6 +43,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 FAM_NFKB = "NFKB/REL"
 FAM_SPKLF = "SP/KLF"
 
@@ -94,9 +100,9 @@ def family_presence_by_isolate(df: pd.DataFrame, fam: str, bins: list[tuple[floa
 
 def main():
     ap = argparse.ArgumentParser(description="Tile 6: count NFKB/REL and SP/KLF site combinations (fixed bins, aligned hits)")
-    ap.add_argument("--aligned", type=str, default="../results/isolates/motif_counts/tile_6.hits.aligned.tsv",
+    ap.add_argument("--aligned", type=str, default=str(_MODULE_ROOT / "results/isolates/motif_counts/tile_6.hits.aligned.tsv"),
                     help="Aligned hits TSV (with reference coordinates)")
-    ap.add_argument("--outdir", type=str, default="../results/isolates/motif_counts",
+    ap.add_argument("--outdir", type=str, default=str(_MODULE_ROOT / "results/isolates/motif_counts"),
                     help="Where to write output TSVs")
     ap.add_argument("--all-hits", action="store_true", help="Use all hits (default: dedup_kept==True only)")
     args = ap.parse_args()

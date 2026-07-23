@@ -26,7 +26,7 @@ activity estimation happen upstream (see [Data availability](#data-availability)
 | [`SatMut/`](SatMut/) | Saturation-mutagenesis analysis of the tile 6 and tile 13 regulatory regions: per-position mutational effects, empirical-Bayes shrinkage of effect sizes, Storey q-values, and sequence-logo / lollipop visualisations. | Saturation mutagenesis of HIV regulatory elements |
 | [`Motifs/`](Motifs/) | TF motif scanning across isolate tiles with FIMO, family assignment and de-duplication, motif "grammar" (combinations of canonical binding sites) per isolate, and association of grammars with MPRA activity across stimulation conditions and across people with HIV. | TF motif content and motif grammar vs. activity |
 | [`Entropy/`](Entropy/) | Sequence-conservation analyses on LANL HIV-1 alignments: per-site nucleotide and amino-acid entropy relative to HXB2, and synonymous-leaning diversity (SLD) tested against motif positions. | Conservation of regulatory sequence |
-| [`plots/`](plots/) | Isolate- and patient-level summary figures: clade-stratified activation dot heatmaps, DNA/RNA-stratified patient matrices and scatter plots, and MAFFT-aligned per-patient sequence heatmaps paired with log2 fold-change panels. | Clade- and patient-level variation |
+| [`Cohort/`](Cohort/) | Activity summarised by clade across the isolate panel and by individual within the cohort of people with HIV: clade-stratified activation dot heatmaps, DNA/RNA-stratified patient matrices and scatter plots, and MAFFT-aligned per-patient sequence heatmaps paired with log2 fold-change panels. | Clade- and patient-level variation |
 
 <!-- The "Manuscript section" column above describes what each module analyses;
      it is not a figure-by-figure mapping. Update it to match the final section
@@ -57,7 +57,7 @@ read its outputs — start there for anything module-specific:
 | [`SatMut/README.md`](SatMut/README.md) | what the empirical-Bayes statistics compute, output naming, reading the logos |
 | [`Motifs/README.md`](Motifs/README.md) | TF panel, how a scan hit becomes a call, the tile 6/13 grammar bins, results tree |
 | [`Entropy/README.md`](Entropy/README.md) | regions analysed, the SLD entropy decomposition |
-| [`plots/README.md`](plots/README.md) | the three patient-level plotting scripts |
+| [`Cohort/README.md`](Cohort/README.md) | the clade and per-participant summaries, and the input table they need |
 
 Also: [`SatMut/data/README.md`](SatMut/data/README.md) (input schema and the
 oligo `ID` grammar), [`SatMut/code/pipeline.txt`](SatMut/code/pipeline.txt)
@@ -141,6 +141,7 @@ runs without waiting for the GEO release:
 | TF panel and family configuration | `Motifs/data/TFs.tsv`, `family_precedence.tsv`, `family_composites.tsv` |
 | JASPAR 2024 CORE motifs (MEME format) | `Motifs/data/jaspar2024_human_core.meme` |
 | LANL HIV-1 2022 `env`/`gag` alignments and motif annotations | `Entropy/data/` |
+| Patient isolate metadata + activity | `Cohort/data/patient_isolates_metadata_psdcountactivity.csv` |
 
 **Reading the control rows.** Alongside the `HIV-1:` / `HIV-2:` oligos the
 tables retain the library's positive and negative controls, identified by
@@ -157,7 +158,6 @@ statistic.
 | Input | Obtain from | Place at |
 | --- | --- | --- |
 | Raw sequencing reads and count tables | [GSE326900](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326900) | — |
-| Patient isolate metadata + activity | `<Supplementary Table — TBD>` | `plots/data/patient_isolates_metadata_psdcountactivity.csv` |
 | Full isolate genomes (only for re-deriving the background model) | NCBI, via `Motifs/code/00_download_genomes.py` | `Motifs/data/genomes/` |
 
 ### What is and is not committed
@@ -170,7 +170,7 @@ it is committed so the outputs can be browsed without running anything:
 | `Motifs/` | all of `results/` — figures, motif counts, per-hit tables, grammar tables | `logs/`, `data/genomes/` |
 | `Entropy/` | all of `results/` — alignment windows, conservation and SLD tables, figures | — |
 | `SatMut/` | `results/logos_effect/`, `results/logos_lolipop_jurkat/`, `results/logos_lolipop_T/` | `data/filtered/`, `data/complete/`, `results/delta_activity/`, `results/satmut_stats/`, `results/logos_ic/` |
-| `plots/` | — | all of `results/` |
+| `Cohort/` | `data/` and all of `results/` | — |
 
 ### Expected input schemas
 
@@ -208,7 +208,7 @@ family.
 (reference), `Query_sequence` (isolate); used by `05_tile{6,13}_motif_pos_aligned.py`
 to lift motif coordinates onto the reference axis.
 
-**`plots/data/patient_isolates_metadata_psdcountactivity.csv`** — one row per
+**`Cohort/data/patient_isolates_metadata_psdcountactivity.csv`** — one row per
 isolate × tile measurement. Required columns: `tile`, `dna_mean`,
 `Strain_Subtype`, `final_pat_code` (patient code), `isolate_sequence`, and the
 log2 fold-change columns `BE_Unstim_log2FoldChange`, `psdcnt_Stim_log2FoldChange`,
@@ -230,8 +230,8 @@ module, run the scripts in the order below.
 ### 1. SatMut
 
 Full commands, including every plotting flag used for the manuscript figures,
-are in [`SatMut/code/pipeline.txt`](SatMut/code/pipeline.txt). Run from
-`SatMut/`:
+are in [`SatMut/code/pipeline.txt`](SatMut/code/pipeline.txt). Paths below are
+written relative to `SatMut/`, but the scripts run from any directory:
 
 | Step | Script | Reads | Writes |
 | --- | --- | --- | --- |
@@ -246,19 +246,17 @@ Steps 1–4 produce intermediates that are not committed; the logo figures from
 steps 5–6 are.
 
 ```bash
-cd SatMut
-python code/0_filter_data.py
-python code/1_infer_mutation.py
-python code/2_delta_activity.py
-python code/3_satmut_stats.py
+python SatMut/code/0_filter_data.py
+python SatMut/code/1_infer_mutation.py
+python SatMut/code/2_delta_activity.py
+python SatMut/code/3_satmut_stats.py
 # then the 4_/5_ logo commands from code/pipeline.txt
 ```
 
 ### 2. Motifs
 
-Run from `Motifs/code/` unless noted. Every script's argument defaults already
-point at the right location in the results tree, so the steps below run without
-arguments unless you want to override something.
+Every script's defaults already point at the right place in the results tree, so
+these steps run with no arguments, from any directory.
 
 Results are organised into two parallel tracks — `results/isolates/` (all HIV
 isolates) and `results/patients/` (the subset mapping to people with HIV), with
@@ -268,7 +266,7 @@ isolates) and `results/patients/` (the subset mapping to people with HIV), with
 | --- | --- | --- | --- |
 | 1 | `00_download_genomes.py` | *(optional)* Fetch genomes from NCBI and compute the genome-wide A/C/G/T background. Needs network + `--email`. The background is already hard-coded as `FIXED_BG` in `02_motif_scans.py`, so this is only needed to re-derive it. | `data/genomes/` |
 | 2 | `00_PWMs.py` | Filter JASPAR to the TF panel in `TFs.tsv`. | `results/tf_panel/` |
-| 3 | `01_generate_fastas.py` | Split `data/sequences.tsv` into one FASTA per tile. **Run from `Motifs/`** (or from `code/` with `--sequences ../data/sequences.tsv --outdir ../results/isolates`). | `results/isolates/tiles/` |
+| 3 | `01_generate_fastas.py` | Split `data/sequences.tsv` into one FASTA per tile. | `results/isolates/tiles/` |
 | 4 | `run.sh` → `02_motif_scans.py` | FIMO scan + family assignment + de-duplication. | `results/isolates/motif_counts/` |
 | 5 | `03_histogram_scores.py` | FIMO score distribution per TF / gene / family (QC). | `results/isolates/figures/score_histograms/` |
 | 6 | `04_piechart.py` | Per-clade motif-count pie matrices per tile. | `results/isolates/figures/clade_pies/` |
@@ -279,16 +277,14 @@ isolates) and `results/patients/` (the subset mapping to people with HIV), with
 | 11 | `09_patients_variability_tile{6,13}.py` → `09_plot_patients_variability_tile{6,13}.py` | Per-patient grammar variability. The `09_patients_*` scripts write to **stdout** — redirect to a file, as shown in their docstrings. | `results/patients/figures/grammar_variability/` |
 | 12 | `10_patients_activity_variation{,_jurkat,_jurkatinf}.py` | Replicate/patient activity variance vs. activity, one script per condition. | `results/patients/activity_variation/{primaryT,jurkat,jurkat_ifng}/` |
 | 13 | `10_plot_patients_activity_variation*.py` | Grammar-vs-activity panels restricted to patient isolates. | `results/patients/figures/grammar_activity/` |
-| — | `nfkb_sp.py` | Standalone QC: do SP/KLF and NFKB/REL hits overlap within tile 6? | `results/isolates/motif_counts/tile6_overlaps_*.tsv` |
+| — | `11_nfkb_sp.py` | Standalone QC: do SP/KLF and NFKB/REL hits overlap within tile 6? | `results/isolates/motif_counts/tile6_overlaps_*.tsv` |
 
 ```bash
-cd Motifs
-python code/01_generate_fastas.py          # step 3 runs from Motifs/
-cd code
-bash run.sh                                # step 4
-python 05_tile6_motif_pos_aligned.py       # step 7 — must precede step 8
-python 06_tile6_motif_grammar.py           # step 8
-python 07_tile6_plot_grammar_activity.py   # step 9
+python Motifs/code/01_generate_fastas.py          # step 3
+bash   Motifs/code/run.sh                         # step 4
+python Motifs/code/05_tile6_motif_pos_aligned.py  # step 7 — must precede step 8
+python Motifs/code/06_tile6_motif_grammar.py      # step 8
+python Motifs/code/07_tile6_plot_grammar_activity.py   # step 9
 ...
 ```
 
@@ -303,7 +299,8 @@ python 05_tile6_motif_pos_aligned.py \
 
 ### 3. Entropy
 
-Run from `Entropy/`. Each script's docstring carries the exact invocation used.
+These take every path as an explicit argument; the commands below are written
+relative to `Entropy/`. Each script's docstring carries the exact invocation used.
 
 | Step | Script | Purpose |
 | --- | --- | --- |
@@ -311,40 +308,52 @@ Run from `Entropy/`. Each script's docstring carries the exact invocation used.
 | 2 | `site_conservation_vs_hxb2.py` | Per-site nucleotide/amino-acid conservation and entropy vs. HXB2 → `results/conservation/`. |
 | 3 | `sld_vs_motifs.py` | Synonymous-leaning diversity per codon, permutation-tested against motif positions → `results/syn*/`. |
 
-### 4. plots
-
-Run from anywhere — these scripts resolve paths relative to their own location.
+### 4. Cohort
 
 ```bash
-python plots/code/01_clade_dot_heatmaps.py
-python plots/code/02_obtain_PWH_isolates.py
-python plots/code/03_PWH_seq_align.py   # requires MAFFT on PATH
+python Cohort/code/01_clade_dot_heatmaps.py
+python Cohort/code/02_obtain_PWH_isolates.py
+python Cohort/code/03_PWH_seq_align.py   # requires MAFFT on PATH
 ```
 
 All three read the same input
-(`plots/data/patient_isolates_metadata_psdcountactivity.csv`) and are
-independent of each other. See [`plots/README.md`](plots/README.md).
-
-> **This input is not distributed with the repository.** Unlike the other three
-> modules, `plots/` cannot be run from a fresh clone until you supply
-> `plots/data/patient_isolates_metadata_psdcountactivity.csv` — see
-> [Obtained separately](#obtained-separately) for its source and
-> [Expected input schemas](#expected-input-schemas) for the required columns.
+(`Cohort/data/patient_isolates_metadata_psdcountactivity.csv`, included in the
+repository) and are independent of each other. See
+[`Cohort/README.md`](Cohort/README.md).
 
 ---
 
 ## Working directories
 
-Path handling is not uniform across the repository. This table is authoritative:
+**Every script runs from any working directory.** Default input and output paths
+are anchored to the module root — the parent of `code/` — which each script
+derives from its own location:
 
-| Scripts | Required working directory | Why |
-| --- | --- | --- |
-| `SatMut/code/0_`–`3_` | anywhere | Resolve paths from `__file__`. |
-| `SatMut/code/4_`, `5_` | `SatMut/` | Fully CLI-driven; the commands in `pipeline.txt` use paths relative to `SatMut/`. |
-| `Motifs/code/01_generate_fastas.py` | `Motifs/` | Argument defaults are `data/sequences.tsv` and `results/isolates`. |
-| all other `Motifs/code/*` and `run.sh` | `Motifs/code/` | Argument defaults and hard-coded paths begin with `../`. |
-| `Entropy/code/*` | `Entropy/` | Fully CLI-driven; docstring examples use paths relative to `Entropy/`. |
-| `plots/code/*` | anywhere | Resolve paths from `__file__`. |
+```python
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+```
+
+So these are equivalent, wherever you happen to be:
+
+```bash
+python Motifs/code/07_tile6_plot_grammar_activity.py
+cd Motifs/code && python 07_tile6_plot_grammar_activity.py
+bash Motifs/code/run.sh          # cd's to its own directory first
+```
+
+Paths you pass **explicitly** are still resolved against the current directory,
+so `--outdir ./scratch` does what you expect:
+
+```bash
+cd /tmp
+python ~/HIV-MPRA/Motifs/code/04_piechart.py --tiles 6 --outdir ./pies
+#   reads   ~/HIV-MPRA/Motifs/data + results   (anchored defaults)
+#   writes  /tmp/pies                          (explicit, relative to cwd)
+```
+
+The `Entropy/` scripts take all their paths as required arguments and have no
+defaults to anchor; the commands in [`Entropy/README.md`](Entropy/README.md) are
+written relative to `Entropy/`.
 
 ---
 

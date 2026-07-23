@@ -48,6 +48,12 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy import stats
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 
 def _to_bool_series(s: pd.Series) -> pd.Series:
     return s.astype(str).str.lower().isin(["true", "t", "1", "yes", "y"])
@@ -142,13 +148,17 @@ def scatter_plot(df: pd.DataFrame, title: str, outprefix: Path):
 
 def main():
     ap = argparse.ArgumentParser(description="Scatter: IRF_x3 motif strength vs activity (log2FC)")
-    ap.add_argument("--activity", type=str, required=True, help="Activity TSV with ID and log2FoldChange")
-    ap.add_argument("--hits",     type=str, required=True, help="Hits TSV (aligned or raw)")
+    ap.add_argument("--activity", type=str,
+                    default=str(_MODULE_ROOT / "data/activity/comparison_INFg_vs_Ctrl.tsv"),
+                    help="Activity TSV with ID and log2FoldChange")
+    ap.add_argument("--hits",     type=str,
+                    default=str(_MODULE_ROOT / "results/isolates/motif_counts/tile_13.hits.aligned.tsv"),
+                    help="Hits TSV (aligned or raw)")
     ap.add_argument("--tile",     type=int, default=13, help="Tile number to match in activity IDs and hits (default: 13)")
     ap.add_argument("--family",   type=str, default="IRF_x3", help="Motif family to measure (default: IRF_x3)")
     ap.add_argument("--agg",      type=str, default="max", choices=["max","mean","median"], help="Aggregate score per isolate")
     ap.add_argument("--all-hits", action="store_true", help="Use all hits (ignore dedup_kept if present)")
-    ap.add_argument("--out",      type=str, default="../results/isolates/figures/irf_activity/tile13_IRFx3_vs_activity", help="Output prefix for figure")
+    ap.add_argument("--out",      type=str, default=str(_MODULE_ROOT / "results/isolates/figures/irf_activity/tile13_IRFx3_vs_activity"), help="Output prefix for figure")
     args = ap.parse_args()
 
     act = load_activity(Path(args.activity), args.tile)

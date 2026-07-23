@@ -29,6 +29,12 @@ from typing import List, Tuple
 
 import pandas as pd
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 FAM_SPKLF = "SP/KLF"
 FAM_NFKB = "NFKB/REL"
 
@@ -180,7 +186,7 @@ def run_check(df: pd.DataFrame, dedup_only: bool, write_path: Path | None = None
 
 def main():
     ap = argparse.ArgumentParser(description="Check SP/KLF vs NFKB/REL overlaps on original Tile 6 hits")
-    ap.add_argument("--hits", type=str, default="../results/isolates/motif_counts/tile_6.hits.tsv",
+    ap.add_argument("--hits", type=str, default=str(_MODULE_ROOT / "results/isolates/motif_counts/tile_6.hits.tsv"),
                     help="Path to ORIGINAL (unaligned) tile6 hits TSV")
     args = ap.parse_args()
 

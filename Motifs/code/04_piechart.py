@@ -38,6 +38,12 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib as mpl
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 # ----------------------------- Config --------------------------------------- #
 SUBTYPE_MAP: Dict[str, str] = {
     "A1": "A", "A6": "A", "A4": "A", "A2": "A", "A": "A",
@@ -77,8 +83,8 @@ def normalize_tf_name(tf: str) -> str:
 def find_counts_path(tile: int) -> Path:
     """Return an existing path for the tile counts file, trying plural then singular."""
     candidates = [
-        Path(f"../results/isolates/motif_counts/tile_{tile}.counts.tsv"),
-        Path(f"../results/isolates/motif_counts/tile_{tile}.counts.tsv"),
+        (_MODULE_ROOT / f"results/isolates/motif_counts/tile_{tile}.counts.tsv"),
+        (_MODULE_ROOT / f"results/isolates/motif_counts/tile_{tile}.counts.tsv"),
     ]
     for p in candidates:
         if p.exists():
@@ -102,7 +108,7 @@ def load_clade_map() -> pd.DataFrame:
     Input columns: tile_id, Clade
     Output columns: isolate, Clade (original), Group (collapsed)
     """
-    p = Path("../data/clades.tsv")
+    p = (_MODULE_ROOT / "data/clades.tsv")
     if not p.exists():
         raise FileNotFoundError("Expected clade map at ../data/clades.tsv")
     m = pd.read_csv(p, sep="\t")
@@ -331,7 +337,7 @@ def main():
     parser.add_argument(
         "--outdir",
         type=str,
-        default="../results/isolates/figures/clade_pies",
+        default=str(_MODULE_ROOT / "results/isolates/figures/clade_pies"),
         help="Output directory for figures",
     )
     args = parser.parse_args()

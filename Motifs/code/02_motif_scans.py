@@ -487,6 +487,12 @@ def nms_hits(hits: List[Hit], radius_bp: int) -> List[Hit]:
 import random
 import bisect
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 def sample_seq(length: int, bg: Dict[str, float]) -> str:
     bases = ['A','C','G','T']
     probs = [bg.get('A',0.25), bg.get('C',0.25), bg.get('G',0.25), bg.get('T',0.25)]
@@ -994,10 +1000,10 @@ def main():
     p = argparse.ArgumentParser(description="Family-aware motif scanning (per-hit assignment; no cross-hit merging)")
     p.add_argument("--meme", required=True, help="Path to MEME text motif file (e.g., JASPAR core)")
     p.add_argument("--tfs", required=True, help="Path to TF family mapping TSV (family\tTFs)")
-    p.add_argument("--tiles_dir", default="results/isolates/tiles", help="Directory containing tile_*.fasta files")
-    p.add_argument("--outdir", default="results/isolates/motif_counts", help="Output directory for count matrices and hits TSVs")
-    p.add_argument("--precedence", default="../data/family_precedence.tsv", help="TSV with columns family,priority for exclusivity precedence")
-    p.add_argument("--composites", default="../data/family_composites.tsv", help="TSV with columns meta_family,members to collapse heterodimers")
+    p.add_argument("--tiles_dir", default=str(_MODULE_ROOT / "results/isolates/tiles"), help="Directory containing tile_*.fasta files")
+    p.add_argument("--outdir", default=str(_MODULE_ROOT / "results/isolates/motif_counts"), help="Output directory for count matrices and hits TSVs")
+    p.add_argument("--precedence", default=str(_MODULE_ROOT / "data/family_precedence.tsv"), help="TSV with columns family,priority for exclusivity precedence")
+    p.add_argument("--composites", default=str(_MODULE_ROOT / "data/family_composites.tsv"), help="TSV with columns meta_family,members to collapse heterodimers")
     p.add_argument("--rel_score", type=float, default=0.90, help="Minimum relative PSSM score [0-1]")
     p.add_argument("--merge_bp", type=int, default=2, help="(unused in per-hit mode; kept for CLI compatibility)")
     p.add_argument("--nms_factor", type=float, default=0.75, help="Per-motif NMS radius as a fraction of motif length (default 0.75)")

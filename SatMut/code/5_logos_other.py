@@ -55,6 +55,12 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 # Try to import logomaker; provide a friendly message if missing
 try:
     import logomaker
@@ -68,7 +74,7 @@ NUCS = ["A", "C", "G", "T"]
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Generate sequence effect logos from SatMut stats TSVs")
-    p.add_argument("--in-dir", type=str, default="../results/satmut_stats",
+    p.add_argument("--in-dir", type=str, default=str(_MODULE_ROOT / "results/satmut_stats"),
                    help="Directory containing *_satmut_effects_stats.tsv inputs")
     p.add_argument("--pattern", type=str, default="*_satmut_effects_stats.tsv",
                    help="Glob pattern for input files inside --in-dir")
@@ -84,7 +90,7 @@ def parse_args() -> argparse.Namespace:
                    help="Minimum position to include (1-based). Optional.")
     p.add_argument("--max-pos", type=int, default=None,
                    help="Maximum position to include (1-based). Optional.")
-    p.add_argument("--out-dir", type=str, default="../results/logos",
+    p.add_argument("--out-dir", type=str, default=str(_MODULE_ROOT / "results/logos"),
                    help="Output directory for logo images")
     p.add_argument("--format", type=str, choices=["png", "pdf", "svg"], default="png",
                    help="Image format")

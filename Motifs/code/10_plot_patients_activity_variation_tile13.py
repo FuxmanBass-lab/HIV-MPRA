@@ -102,6 +102,12 @@ except Exception:  # pragma: no cover
     stats = None
 from matplotlib.patches import Rectangle, Wedge
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 
 # Colors
 COL_ABS  = "#eeeeee"
@@ -1111,16 +1117,16 @@ def plot_grammars_with_activity(
 
 def main():
     p = argparse.ArgumentParser(description='Plot activity violins per motif grammar with 4-slot grammar glyphs (Tile 13)')
-    p.add_argument('--presence', default='../results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv')
-    p.add_argument('--counts',   default='../results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv')
-    p.add_argument('--baseline', default='../data/activity/OL53_run_Jurkat_berkay_activity.tsv')
-    p.add_argument('--ifng',     default='../data/activity/comparison_INFg_vs_Ctrl.tsv')
-    p.add_argument('--clades',   default='../data/clades.tsv')
+    p.add_argument('--presence', default=str(_MODULE_ROOT / 'results/isolates/motif_grammar/tile13_site_presence_fixedbins.tsv'))
+    p.add_argument('--counts',   default=str(_MODULE_ROOT / 'results/isolates/motif_grammar/tile13_site_combination_counts_fixedbins.tsv'))
+    p.add_argument('--baseline', default=str(_MODULE_ROOT / 'data/activity/OL53_run_Jurkat_berkay_activity.tsv'))
+    p.add_argument('--ifng',     default=str(_MODULE_ROOT / 'data/activity/comparison_INFg_vs_Ctrl.tsv'))
+    p.add_argument('--clades',   default=str(_MODULE_ROOT / 'data/clades.tsv'))
     p.add_argument('--variation', default=None,
                    help='TSV with per-tile variation metrics (must include ID and sd_ftrend).')
     p.add_argument('--min-n', type=int, default=10)
     p.add_argument('--order-by', choices=['baseline','ifng'], default='baseline', help='Order grammars by median activity of this condition')
-    p.add_argument('--outfig', default='../results/isolates/figures/grammar_activity/tile13_grammar_activity')
+    p.add_argument('--outfig', default=str(_MODULE_ROOT / 'results/isolates/figures/grammar_activity/tile13_grammar_activity'))
     p.add_argument('--baseline-only', action='store_true',
                    help='Plot only baseline violins (no IFNg panel).')
     p.add_argument('--baseline-and-variation', action='store_true',

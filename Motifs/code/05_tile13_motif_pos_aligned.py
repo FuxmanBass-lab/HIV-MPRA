@@ -54,6 +54,12 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import re
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 # Families we care about for Tile 13
 FAMS = ["IRF_x2", "IRF_x3", "E2F", "SP/KLF"]
 FAM_COLORS = {
@@ -365,9 +371,9 @@ def plot_range_coverage_multi(
 
 def main():
     ap = argparse.ArgumentParser(description="Plot IRF_x2, IRF_x3, E2F, and SP/KLF position distributions for tile 13")
-    ap.add_argument("--hits", type=str, default="../results/isolates/motif_counts/tile_13.hits.tsv",
+    ap.add_argument("--hits", type=str, default=str(_MODULE_ROOT / "results/isolates/motif_counts/tile_13.hits.tsv"),
                     help="Path to tile13 hits tsv")
-    ap.add_argument("--outdir", type=str, default="../results/isolates/figures/motif_positions/tile13",
+    ap.add_argument("--outdir", type=str, default=str(_MODULE_ROOT / "results/isolates/figures/motif_positions/tile13"),
                     help="Output directory for figures")
     ap.add_argument("--bin", type=float, default=2.0, help="Histogram bin width in bp")
     ap.add_argument("--counts", action="store_true", help="Plot counts instead of density")
@@ -382,7 +388,7 @@ def main():
     df = filter_tile13(df, keep_all_hits=args.all_hits)
 
     # Load per-isolate reference/query sequences for tile 13 and align
-    ref_path = Path("../data/ref_seqs_all.tsv")
+    ref_path = (_MODULE_ROOT / "data/ref_seqs_all.tsv")
     ref_df = load_ref_seqs_for_tile(ref_path, tile_num=13)
     df_aln, axis_max = map_hits_to_reference(df, ref_df)
 

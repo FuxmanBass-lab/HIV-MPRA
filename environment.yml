@@ -1,5 +1,5 @@
 # Conda environment for all analyses in this repository
-# (SatMut/, Motifs/, Entropy/ and plots/).
+# (SatMut/, Motifs/, Entropy/ and Cohort/).
 #
 #   conda env create -f environment.yml
 #   conda activate mpra-env
@@ -21,7 +21,7 @@ dependencies:
   - seaborn=0.13.2
   # --- sequence handling ---
   - biopython=1.86
-  - mafft=7.525             # plots/code/03_PWH_seq_align.py
+  - mafft=7.525             # Cohort/code/03_PWH_seq_align.py
   # --- motif logos ---
   - logomaker=0.8.6         # SatMut/code/4_logos_lolipop.py, 5_logos_other.py
   # --- misc ---

@@ -10,8 +10,8 @@
 # ---------------------------------------------------------------------------
 # Motif-scanning step (02_motif_scans.py) of the HIV-MPRA pipeline.
 #
-# Run from this directory:  cd Motifs/code && bash run.sh
-# (all paths below are relative to Motifs/code/)
+# Runnable from any working directory — the script cd's to its own location
+# below, so the relative paths further down always resolve.
 #
 # Optional environment variables — override to suit your system:
 #   CONDA_ENV   name (or full path) of the conda environment  [default: mpra-env]
@@ -24,6 +24,10 @@
 # ---------------------------------------------------------------------------
 
 set -euo pipefail
+
+# Work from this script's own directory so the relative paths below hold no
+# matter where the job was submitted from.
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 CONDA_ENV="${CONDA_ENV-mpra-env}"
 MEME_MODULE="${MEME_MODULE-meme/5.5.5}"

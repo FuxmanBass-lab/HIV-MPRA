@@ -31,6 +31,12 @@ import sys
 from collections import defaultdict, namedtuple
 from pathlib import Path
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 Tile = namedtuple("Tile", ["tile_num", "strand", "sequence", "tile_id"])  # strand from tile_id (e.g., '+')
 
 # -------------------------
@@ -98,8 +104,8 @@ def write_fasta(path: Path, records: list[tuple[str, str]]):
 
 def main():
     parser = argparse.ArgumentParser(description="Generate per-tile FASTAs from tiled sequences")
-    parser.add_argument("--sequences", default="data/sequences.tsv", help="Path to sequences TSV")
-    parser.add_argument("--outdir", default="results/isolates",
+    parser.add_argument("--sequences", default=str(_MODULE_ROOT / "data/sequences.tsv"), help="Path to sequences TSV")
+    parser.add_argument("--outdir", default=str(_MODULE_ROOT / "results/isolates"),
                         help="Output directory; tile FASTAs are written to <outdir>/tiles")
     args = parser.parse_args()
 

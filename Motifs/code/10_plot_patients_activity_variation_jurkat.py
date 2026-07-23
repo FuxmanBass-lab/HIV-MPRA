@@ -77,6 +77,12 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Wedge
 
+# Default paths below are anchored to the module root (the parent of code/), so
+# this script produces identical results from any working directory. Paths given
+# explicitly on the command line are still resolved against the current
+# directory.
+_MODULE_ROOT = Path(__file__).resolve().parents[1]
+
 FAM_NFKB = "NFKB/REL"
 FAM_SPKLF = "SP/KLF"
 
@@ -863,17 +869,17 @@ def plot_grammars_with_activity(
 
 def main():
     p = argparse.ArgumentParser(description='Plot activity violins per motif grammar with 7-slot grammar glyphs (Tile 6)')
-    p.add_argument('--presence', default='../results/isolates/motif_grammar/tile6_site_presence_fixedbins.tsv')
-    p.add_argument('--counts',   default='../results/isolates/motif_grammar/tile6_site_combination_counts_fixedbins.tsv')
-    p.add_argument('--baseline', default='../data/activity/OL53_run_Jurkat_berkay_activity.tsv')
-    p.add_argument('--stim',     default='../data/activity/comparison_StimJurkat_vs_Jurkat_berkay.tsv')
-    p.add_argument('--tnf',      default='../data/activity/comparison_TNF_vs_Ctrl.tsv')
-    p.add_argument('--clades',   default='../data/clades.tsv')
+    p.add_argument('--presence', default=str(_MODULE_ROOT / 'results/isolates/motif_grammar/tile6_site_presence_fixedbins.tsv'))
+    p.add_argument('--counts',   default=str(_MODULE_ROOT / 'results/isolates/motif_grammar/tile6_site_combination_counts_fixedbins.tsv'))
+    p.add_argument('--baseline', default=str(_MODULE_ROOT / 'data/activity/OL53_run_Jurkat_berkay_activity.tsv'))
+    p.add_argument('--stim',     default=str(_MODULE_ROOT / 'data/activity/comparison_StimJurkat_vs_Jurkat_berkay.tsv'))
+    p.add_argument('--tnf',      default=str(_MODULE_ROOT / 'data/activity/comparison_TNF_vs_Ctrl.tsv'))
+    p.add_argument('--clades',   default=str(_MODULE_ROOT / 'data/clades.tsv'))
     p.add_argument('--min-n', type=int, default=10)
     p.add_argument('--order-by', choices=['stim','baseline','tnf','variation'],
                   default='stim',
                   help='Order grammars by median activity (stim/baseline/tnf) or by median log10(sd_Ftrend)')
-    p.add_argument('--outfig', default='../results/isolates/figures/grammar_activity/tile6_grammar_activity')
+    p.add_argument('--outfig', default=str(_MODULE_ROOT / 'results/isolates/figures/grammar_activity/tile6_grammar_activity'))
     p.add_argument('--baseline-only', action='store_true',
                   help='Plot only baseline violins (no Stim/TNF panels).')
     p.add_argument('--variation', default=None,

@@ -24,9 +24,9 @@ row supplies the reference activity and anchors the per-tile prior.
 
 ## Execution order
 
-Steps 1–4 resolve paths from the script file, so they run from anywhere.
-Steps 5–6 are driven entirely by CLI arguments; run them from `SatMut/`.
-Full commands are in [`code/pipeline.txt`](code/pipeline.txt).
+All steps resolve their default paths from the script's own location, so they
+run from any working directory. Full commands are in
+[`code/pipeline.txt`](code/pipeline.txt).
 
 | Step | Script | Reads | Writes |
 | --- | --- | --- | --- |
@@ -38,11 +38,10 @@ Full commands are in [`code/pipeline.txt`](code/pipeline.txt).
 | 6 | `5_logos_other.py` | `results/satmut_stats/` | `results/logos_effect/`, `results/logos_ic/` |
 
 ```bash
-cd SatMut
-python code/0_filter_data.py
-python code/1_infer_mutation.py
-python code/2_delta_activity.py
-python code/3_satmut_stats.py
+python SatMut/code/0_filter_data.py
+python SatMut/code/1_infer_mutation.py
+python SatMut/code/2_delta_activity.py
+python SatMut/code/3_satmut_stats.py
 # then the logo commands — see "Output file naming" below
 ```
 
@@ -107,11 +106,11 @@ The primary-T file infers `unknown`, since the detector looks for a
 Example:
 
 ```bash
-python code/4_logos_lolipop.py \
-  --in-dir results/satmut_stats \
+python SatMut/code/4_logos_lolipop.py \
+  --in-dir SatMut/results/satmut_stats \
   --pattern 'OL53_run_Jurkat_activity*_stats.tsv' \
   --metric post_log2Skew --agg mean --y-symmetric \
-  --out-dir results/logos_lolipop_jurkat \
+  --out-dir SatMut/results/logos_lolipop_jurkat \
   --cell-type Jurkat \
   --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
   --lollipop_alpha 0.18 --stem_width 0.6 --lollipop_jitter 0.0

@@ -14,8 +14,8 @@ The work happens in two parallel tracks:
 Both share the same code; they differ only in which tile FASTAs go in and where
 results are written.
 
-Run everything from `Motifs/code/`, except `01_generate_fastas.py` (see
-[Working directories](../README.md#working-directories)).
+Every script runs from any working directory — defaults are anchored to the
+module root (see [Working directories](../README.md#working-directories)).
 
 ## TF panel
 
@@ -69,7 +69,7 @@ Two further tables control how overlaps are resolved:
 | --- | --- | --- | --- |
 | 1 | `00_download_genomes.py` | *(optional)* fetch genomes and re-derive the genome-wide base composition. Already hard-coded as `FIXED_BG`, so only needed to reproduce that number. | `data/genomes/` |
 | 2 | `00_PWMs.py` | filter JASPAR to the TF panel | `results/tf_panel/` |
-| 3 | `01_generate_fastas.py` | one FASTA per tile from `sequences.tsv`. **Run from `Motifs/`.** | `results/isolates/tiles/` |
+| 3 | `01_generate_fastas.py` | one FASTA per tile from `sequences.tsv` | `results/isolates/tiles/` |
 | 4 | `run.sh` → `02_motif_scans.py` | FIMO scan, family assignment, de-duplication | `results/isolates/motif_counts/` |
 | 5 | `03_histogram_scores.py` | score distribution per TF (QC) | `results/isolates/figures/score_histograms/` |
 | 6 | `04_piechart.py` | motif-count distribution by clade | `results/isolates/figures/clade_pies/` |
@@ -80,24 +80,22 @@ Two further tables control how overlaps are resolved:
 | 11 | `09_patients_variability_tile{6,13}.py` → `09_plot_…` | per-patient grammar variability (first script writes to **stdout** — redirect it) | `results/patients/figures/grammar_variability/` |
 | 12 | `10_patients_activity_variation{,_jurkat,_jurkatinf}.py` | replicate variance vs activity | `results/patients/activity_variation/` |
 | 13 | `10_plot_patients_activity_variation*.py` | grammar vs activity, patient isolates | `results/patients/figures/grammar_activity/` |
-| — | `nfkb_sp.py` | QC: do SP/KLF and NFKB/REL calls overlap in tile 6? | `results/isolates/motif_counts/tile6_overlaps_*.tsv` |
+| — | `11_nfkb_sp.py` | QC: do SP/KLF and NFKB/REL calls overlap in tile 6? | `results/isolates/motif_counts/tile6_overlaps_*.tsv` |
 
 ```bash
-cd Motifs
-python code/01_generate_fastas.py
-cd code
-bash run.sh
-python 05_tile6_motif_pos_aligned.py
-python 06_tile6_motif_grammar.py
-python 07_tile6_plot_grammar_activity.py
+python Motifs/code/01_generate_fastas.py
+bash   Motifs/code/run.sh
+python Motifs/code/05_tile6_motif_pos_aligned.py
+python Motifs/code/06_tile6_motif_grammar.py
+python Motifs/code/07_tile6_plot_grammar_activity.py
 ```
 
 The patient track re-runs steps 4, 7 and 8 against the patient tiles:
 
 ```bash
-python 05_tile6_motif_pos_aligned.py \
-  --hits   ../results/patients/motif_counts/tile_6.hits.tsv \
-  --outdir ../results/patients/figures/motif_positions/tile6
+python Motifs/code/05_tile6_motif_pos_aligned.py \
+  --hits   Motifs/results/patients/motif_counts/tile_6.hits.tsv \
+  --outdir Motifs/results/patients/figures/motif_positions/tile6
 ```
 
 ## How a hit becomes a call

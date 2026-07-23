@@ -2,11 +2,9 @@
 # SatMut pipeline — execution order
 #
 # WORKING DIRECTORY
-#   Steps 1-4 (0_ .. 3_) resolve all paths relative to the script file, so they
-#   can be launched from anywhere.
-#   Steps 5-6 (4_logos_lolipop.py, 5_logos_other.py) are driven entirely by CLI
-#   arguments; the commands below use paths relative to SatMut/, so run them
-#   from the SatMut/ directory.
+#   Every step resolves its default paths from the script's own location, so all
+#   of these can be launched from any directory. The paths written out below are
+#   relative to the repository root.
 #
 # Expected inputs live in SatMut/data/raw/ and SatMut/data/metadata/ —
 # see SatMut/data/README.md for the required files and their column schema.
@@ -14,22 +12,21 @@
 
 # step1: filter data
 
-cd SatMut
-python code/0_filter_data.py
+python SatMut/code/0_filter_data.py
 
 
 # step2: include mutation and sequence information
 
-python code/1_infer_mutation.py
+python SatMut/code/1_infer_mutation.py
 
 
 # step3: calculate delta activity
-python code/2_delta_activity.py
+python SatMut/code/2_delta_activity.py
 
 
 # step3: calculate stats
 
-python3 code/3_satmut_stats.py
+python3 SatMut/code/3_satmut_stats.py
 
 # step4: logos in two modes: effect and information
 
@@ -37,39 +34,39 @@ python3 code/3_satmut_stats.py
 
 # step4: logos lolipop style
 
-python code/4_logos_lolipop.py \
-  --in-dir results/satmut_stats \
+python SatMut/code/4_logos_lolipop.py \
+  --in-dir SatMut/results/satmut_stats \
   --pattern 'Jurkat_activity_satmut_effects_stats.tsv' \
   --metric post_log2Skew \
   --agg mean \
   --y-symmetric \
-  --out-dir results/logos_lolipop \
+  --out-dir SatMut/results/logos_lolipop \
   --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
   --cell-type Jurkat \
   --lollipop_alpha 0.18 \
   --stem_width 0.6 \
   --lollipop_jitter 0.0
 
-python code/4_logos_lolipop.py \
-  --in-dir results/satmut_stats \
+python SatMut/code/4_logos_lolipop.py \
+  --in-dir SatMut/results/satmut_stats \
   --pattern 'JurkatStim_activity_satmut_effects_stats.tsv' \
   --metric post_log2Skew \
   --agg mean \
   --y-symmetric \
-  --out-dir results/logos_lolipop \
+  --out-dir SatMut/results/logos_lolipop \
   --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
   --cell-type JurkatStim \
   --lollipop_alpha 0.18 \
   --stem_width 0.6 \
   --lollipop_jitter 0.0
 
-python code/4_logos_lolipop.py \
-  --in-dir results/satmut_stats \
+python SatMut/code/4_logos_lolipop.py \
+  --in-dir SatMut/results/satmut_stats \
   --pattern 'HEK293_activity_satmut_effects_stats.tsv' \
   --metric post_log2Skew \
   --agg mean \
   --y-symmetric \
-  --out-dir results/logos_lolipop \
+  --out-dir SatMut/results/logos_lolipop \
   --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
   --cell-type HEK293 \
   --lollipop_alpha 0.18 \
@@ -77,13 +74,13 @@ python code/4_logos_lolipop.py \
   --lollipop_jitter 0.0
 
 
-python code/4_logos_lolipop.py \
-  --in-dir results/satmut_stats \
+python SatMut/code/4_logos_lolipop.py \
+  --in-dir SatMut/results/satmut_stats \
   --pattern 'Jurkat_tnf_activity_satmut_effects_stats.tsv' \
   --metric post_log2Skew \
   --agg mean \
   --y-symmetric \
-  --out-dir results/logos_lolipop \
+  --out-dir SatMut/results/logos_lolipop \
   --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
   --cell-type Jurkat_tnf \
   --lollipop_alpha 0.18 \
@@ -91,13 +88,13 @@ python code/4_logos_lolipop.py \
   --lollipop_jitter 0.0
 
 
-python code/4_logos_lolipop.py \
-  --in-dir results/satmut_stats \
+python SatMut/code/4_logos_lolipop.py \
+  --in-dir SatMut/results/satmut_stats \
   --pattern 'Jurkat_infg_activity_satmut_effects_stats.tsv' \
   --metric post_log2Skew \
   --agg mean \
   --y-symmetric \
-  --out-dir results/logos_lolipop \
+  --out-dir SatMut/results/logos_lolipop \
   --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
   --cell-type Jurkat_infg \
   --lollipop_alpha 0.18 \
@@ -107,62 +104,62 @@ python code/4_logos_lolipop.py \
 
 # step 5: logos in other forms: effect and information modes
 
-  python code/5_logos_other.py \
-    --in-dir results/satmut_stats \
+  python SatMut/code/5_logos_other.py \
+    --in-dir SatMut/results/satmut_stats \
     --pattern 'Jurkat_activity_satmut_effects_stats.tsv' \
     --metric post_log2Skew \
     --agg mean \
     --fdr-col log2Skew_fdr --fdr-max 0.1 \
-    --out-dir results/logos_effect \
+    --out-dir SatMut/results/logos_effect \
     --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
     --cell-type Jurkat
 
-    python code/5_logos_other.py \
-    --in-dir results/satmut_stats \
+    python SatMut/code/5_logos_other.py \
+    --in-dir SatMut/results/satmut_stats \
     --pattern 'JurkatStim_activity_satmut_effects_stats.tsv' \
     --metric post_log2Skew \
     --agg mean \
     --fdr-col log2Skew_fdr --fdr-max 0.1 \
-    --out-dir results/logos_effect \
+    --out-dir SatMut/results/logos_effect \
     --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
     --cell-type JurkatStim
 
-    python code/5_logos_other.py \
-    --in-dir results/satmut_stats \
+    python SatMut/code/5_logos_other.py \
+    --in-dir SatMut/results/satmut_stats \
     --pattern 'HEK293_activity_satmut_effects_stats.tsv' \
     --metric post_log2Skew \
     --agg mean \
     --fdr-col log2Skew_fdr --fdr-max 0.1 \
-    --out-dir results/logos_effect \
+    --out-dir SatMut/results/logos_effect \
     --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
     --cell-type HEK293
 
-  python code/5_logos_other.py --mode ic \
-    --in-dir results/satmut_stats \
+  python SatMut/code/5_logos_other.py --mode ic \
+    --in-dir SatMut/results/satmut_stats \
     --pattern 'Jurkat_activity_satmut_effects_stats.tsv' \
     --metric post_log2Skew \
     --agg mean \
     --temperature 1.0 \
-    --out-dir results/logos_ic \
+    --out-dir SatMut/results/logos_ic \
     --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
     --cell-type Jurkat
 
-  python code/5_logos_other.py --mode ic \
-    --in-dir results/satmut_stats \
+  python SatMut/code/5_logos_other.py --mode ic \
+    --in-dir SatMut/results/satmut_stats \
     --pattern 'JurkatStim_activity_satmut_effects_stats.tsv' \
     --metric post_log2Skew \
     --agg mean \
     --temperature 1.0 \
-    --out-dir results/logos_ic \
+    --out-dir SatMut/results/logos_ic \
     --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
     --cell-type JurkatStim
 
-  python code/5_logos_other.py --mode ic \
-    --in-dir results/satmut_stats \
+  python SatMut/code/5_logos_other.py --mode ic \
+    --in-dir SatMut/results/satmut_stats \
     --pattern 'HEK293_activity_satmut_effects_stats.tsv' \
     --metric post_log2Skew \
     --agg mean \
     --temperature 1.0 \
-    --out-dir results/logos_ic \
+    --out-dir SatMut/results/logos_ic \
     --bp-per-inch 8 --min-width 12 --height 4 --font-size 10 \
     --cell-type HEK293
