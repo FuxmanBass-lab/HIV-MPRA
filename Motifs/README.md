@@ -80,6 +80,9 @@ Two further tables control how overlaps are resolved:
 | 11 | `09_patients_variability_tile{6,13}.py` → `09_plot_…` | per-patient grammar variability (first script writes to **stdout** — redirect it) | `results/patients/figures/grammar_variability/` |
 | 12 | `10_patients_activity_variation{,_jurkat,_jurkatinf}.py` | replicate variance vs activity | `results/patients/activity_variation/` |
 | 13 | `10_plot_patients_activity_variation*.py` | grammar vs activity, patient isolates | `results/patients/figures/grammar_activity/` |
+| 14 | `12_tile6_tata_calls.py` | call the tile 6 core-promoter TATA box per isolate | `results/isolates/motif_grammar/tile6_tata_calls.tsv` |
+| 15 | `13_tile6_tata_grammar_activity.py` | TATA vs TATA-less activity **within** each grammar | `results/isolates/tata_activity/` |
+| 16 | `14_tile6_tata_focus.py` | the same contrast inside one clade **and** one grammar | `results/isolates/tata_activity/focus/` |
 | — | `11_nfkb_sp.py` | QC: do SP/KLF and NFKB/REL calls overlap in tile 6? | `results/isolates/motif_counts/tile6_overlaps_*.tsv` |
 
 ```bash
@@ -88,6 +91,9 @@ bash   Motifs/code/run.sh
 python Motifs/code/05_tile6_motif_pos_aligned.py
 python Motifs/code/06_tile6_motif_grammar.py
 python Motifs/code/07_tile6_plot_grammar_activity.py
+python Motifs/code/12_tile6_tata_calls.py
+python Motifs/code/13_tile6_tata_grammar_activity.py
+python Motifs/code/14_tile6_tata_focus.py            # defaults: clade B, 0011|0111
 ```
 
 The patient track re-runs steps 4, 7 and 8 against the patient tiles:
@@ -161,6 +167,62 @@ site can be read by either family, and which one an isolate presents is what the
 grammar plots resolve against activity. Grammars seen in fewer than 10 isolates
 are dropped (`--min-n 10`).
 
+## Tile 6 TATA box
+
+Tile 6 also contains the core promoter, so the grammar above describes only the
+enhancer half of the element. `12_tile6_tata_calls.py` adds the TATA box, and
+`13_tile6_tata_grammar_activity.py` compares activity between TATA-containing
+and TATA-less isolates **within** each grammar — holding the NFKB/SP
+architecture fixed rather than confounding it with the core promoter.
+
+The TF panel has no TBP motif, and a free PWM scan would be the wrong tool: the
+HIV TATA box is one positionally fixed element with AT-rich decoys elsewhere in
+the tile, and MA0108's `TATAAAA` consensus prefers a frame one base off HIV's
+`TATAAG`. So the element is read off an alignment instead. The tile 6 reference
+stops at `...GCTGCATATAA`, leaving nothing downstream to anchor against, so it is
+extended 3' with the overlapping tile 9 reference; positions 0–190 are unchanged,
+keeping the axis interchangeable with `*.hits.aligned.tsv` and the grammar bins.
+Each isolate is aligned to it (Needleman–Wunsch, free end gaps) and the bases
+landing on reference [180, 196) — `GCTGCATATAAGCAGC` — are read out.
+
+| Call | Meaning | n |
+| --- | --- | --- |
+| `TATA` | window contains the canonical `TATAA` | 1,604 |
+| `no_TATA` | element covered but disrupted | 305 |
+| `not_covered` | tile stops 3' of the element | 22 |
+| `ambiguous` | window aligns poorly, element not scorable | 1 |
+
+Only `TATA` and `no_TATA` enter the comparison. The call is made on the window
+rather than a fixed offset so a 1 bp indel in the flanks cannot shift the element
+out of frame; `tbp_score` is the JASPAR TBP matrix (`MA0108.3`, trimmed to the 5
+core positions) anchored on the element under the same fixed HIV background used
+by the scans — 7.5 for `TATAA`, ~0 for the disrupted form.
+
+The disruption is almost entirely one substitution, `TATAA → TAAAA` (303 of 305),
+**and it is largely a lineage marker**: 244 of 305 TATA-less isolates are CRF01_AE
+or a CRF01-containing recombinant. Read the outputs accordingly — the tables
+report clade composition per group, a clade-adjusted model, and a repeat of every
+test with the CRF01 lineage removed.
+
+`14_tile6_tata_focus.py` removes the confounder outright by fixing the clade
+*and* the grammar and comparing only inside that cell. Its defaults are clade B
+and `0011|0111`, the cell holding the most TATA-less isolates outside the CRF01
+lineage; `--clade` and `--signature` pick another. Two things it handles that the
+panel-wide analysis does not:
+
+- **Duplicate oligos.** Isolates sharing a byte-identical tile sequence share one
+  oligo, and the activity table repeats its value under each accession — 217
+  clade B / `0011|0111` TATA isolates are only 118 distinct sequences. Counting
+  them separately inflates n. The default collapses to unique sequences
+  (`--no-dedupe-sequences` to switch back); both countings are always written to
+  the stats table.
+- **What to read.** At n=8 vs 118 the p-value carries little; the reported
+  Hodges–Lehmann shift and its bootstrap CI say which effect sizes remain
+  compatible with the data. The permutation test uses the HL shift rather than
+  the difference in medians, so the estimate, the interval and the p-value all
+  describe the same quantity — a median-based permutation null is far tighter
+  than the group's own spread at this size and can disagree with both.
+
 ## Results
 
 ```
@@ -169,7 +231,11 @@ results/
 ├── isolates/
 │   ├── tiles/                       per-tile FASTAs (one record per isolate)
 │   ├── motif_counts/                hits + per-family counts per tile
-│   ├── motif_grammar/               site presence / combination counts
+│   ├── motif_grammar/               site presence / combination counts,
+│   │                                  plus tile6_tata_calls.tsv
+│   ├── tata_activity/               TATA vs TATA-less activity, tile 6
+│   │   ├── figures/
+│   │   └── focus/                   one clade x one grammar, + figures/
 │   └── figures/
 │       ├── motif_positions/         positional distributions, tile6 & tile13
 │       ├── grammar_activity/        activity per motif grammar
@@ -204,6 +270,29 @@ basename.
 - **`activity_variation/`** — `activity_vs_variance_*` plot replicate spread
   (SD, CV, F-trend) against activity; `*_activity_variation_metrics.tsv` is the
   underlying per-oligo table.
+- **`tata_activity/`** — four conditions per figure: Jurkat baseline, PMA+αCD3 Δ,
+  TNF Δ, primary CD4 T baseline.
+  `tile6_tata_by_grammar_activity` pairs a TATA and a TATA-less violin per
+  grammar (`*` marks BH q, `Δ` the median difference), with a clade pie for each
+  of the two groups on every row — read those first, they show how much of any
+  row's contrast is lineage;
+  `tile6_tata_effect_summary` is the one to read first — the same effect under
+  three adjustments, showing how much survives once lineage is accounted for;
+  `tile6_tata_lineage_split` shows the contrast inside and outside the CRF01
+  lineage for the best-powered grammar; `tile6_tata_effect_forest` and
+  `tile6_tata_marginal_activity` are the per-grammar shifts and the unstratified
+  view. The tables are `tile6_tata_isolates.tsv` (per isolate),
+  `tile6_tata_by_grammar.tsv` (`subset` = `all` or `non_CRF01`),
+  `tile6_tata_overall.tsv`, `tile6_tata_clade_composition.tsv` and
+  `tile6_tata_clade_by_grammar.tsv` (the numbers behind the pies).
+
+  The pies use the palette of `grammar_activity/` for the pure subtypes, but
+  split the recombinants that `07_tile6_plot_grammar_activity.py` sends to a
+  single grey `Other`: `CRF01-rec` (CRF01-containing recombinants that are not
+  CRF01_AE itself), `BC-rec` (the BC family) and `Unknown` are separate
+  categories here. Lumping them would hide the distinction the analysis turns on;
+  the same finer grouping is what the clade-adjusted model in
+  `tile6_tata_overall.tsv` adjusts on.
 
 ## Notes
 

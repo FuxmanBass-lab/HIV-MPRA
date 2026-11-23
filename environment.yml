@@ -24,6 +24,8 @@ dependencies:
   - mafft=7.525             # Cohort/code/03_PWH_seq_align.py
   # --- motif logos ---
   - logomaker=0.8.6         # SatMut/code/4_logos_lolipop.py, 5_logos_other.py
+  # --- statistics ---
+  - statsmodels=0.14.6      # Motifs/code/13_tile6_tata_grammar_activity.py (clade-adjusted OLS)
   # --- misc ---
   - requests=2.32.3         # Motifs/code/00_download_genomes.py
 #
