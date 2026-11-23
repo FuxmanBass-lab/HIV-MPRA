@@ -24,7 +24,7 @@ activity estimation happen upstream (see [Data availability](#data-availability)
 | Module | Contents | Manuscript section |
 | --- | --- | --- |
 | [`SatMut/`](SatMut/) | Saturation-mutagenesis analysis of the tile 6 and tile 13 regulatory regions: per-position mutational effects, empirical-Bayes shrinkage of effect sizes, Storey q-values, and sequence-logo / lollipop visualisations. | Saturation mutagenesis of HIV regulatory elements |
-| [`Motifs/`](Motifs/) | TF motif scanning across isolate tiles with FIMO, family assignment and de-duplication, motif "grammar" (combinations of canonical binding sites) per isolate, and association of grammars with MPRA activity across stimulation conditions and across people with HIV. | TF motif content and motif grammar vs. activity |
+| [`Motifs/`](Motifs/) | TF motif scanning across isolate tiles with FIMO, family assignment and de-duplication, motif "grammar" (combinations of canonical binding sites) per isolate, association of grammars with MPRA activity across stimulation conditions and across people with HIV, and a core-promoter TATA-box contrast within fixed grammars. | TF motif content and motif grammar vs. activity |
 | [`Entropy/`](Entropy/) | Sequence-conservation analyses on LANL HIV-1 alignments: per-site nucleotide and amino-acid entropy relative to HXB2, and synonymous-leaning diversity (SLD) tested against motif positions. | Conservation of regulatory sequence |
 | [`Cohort/`](Cohort/) | Activity summarised by clade across the isolate panel and by individual within the cohort of people with HIV: clade-stratified activation dot heatmaps, DNA/RNA-stratified patient matrices and scatter plots, and MAFFT-aligned per-patient sequence heatmaps paired with log2 fold-change panels. | Clade- and patient-level variation |
 
@@ -55,7 +55,7 @@ read its outputs — start there for anything module-specific:
 | | |
 | --- | --- |
 | [`SatMut/README.md`](SatMut/README.md) | what the empirical-Bayes statistics compute, output naming, reading the logos |
-| [`Motifs/README.md`](Motifs/README.md) | TF panel, how a scan hit becomes a call, the tile 6/13 grammar bins, results tree |
+| [`Motifs/README.md`](Motifs/README.md) | TF panel, how a scan hit becomes a call, the tile 6/13 grammar bins, the tile 6 TATA box and what confounds it, results tree |
 | [`Entropy/README.md`](Entropy/README.md) | regions analysed, the SLD entropy decomposition |
 | [`Cohort/README.md`](Cohort/README.md) | the clade and per-participant summaries, and the input table they need |
 
@@ -167,7 +167,7 @@ it is committed so the outputs can be browsed without running anything:
 
 | Module | Committed | Not committed |
 | --- | --- | --- |
-| `Motifs/` | all of `results/` — figures, motif counts, per-hit tables, grammar tables | `logs/`, `data/genomes/` |
+| `Motifs/` | all of `results/` — figures, motif counts, per-hit tables, grammar tables, TATA calls and activity tables | `logs/`, `data/genomes/` |
 | `Entropy/` | all of `results/` — alignment windows, conservation and SLD tables, figures | — |
 | `SatMut/` | `results/logos_effect/`, `results/logos_lolipop_jurkat/`, `results/logos_lolipop_T/` | `data/filtered/`, `data/complete/`, `results/delta_activity/`, `results/satmut_stats/`, `results/logos_ic/` |
 | `Cohort/` | `data/` and all of `results/` | — |
@@ -277,6 +277,9 @@ isolates) and `results/patients/` (the subset mapping to people with HIV), with
 | 11 | `09_patients_variability_tile{6,13}.py` → `09_plot_patients_variability_tile{6,13}.py` | Per-patient grammar variability. The `09_patients_*` scripts write to **stdout** — redirect to a file, as shown in their docstrings. | `results/patients/figures/grammar_variability/` |
 | 12 | `10_patients_activity_variation{,_jurkat,_jurkatinf}.py` | Replicate/patient activity variance vs. activity, one script per condition. | `results/patients/activity_variation/{primaryT,jurkat,jurkat_ifng}/` |
 | 13 | `10_plot_patients_activity_variation*.py` | Grammar-vs-activity panels restricted to patient isolates. | `results/patients/figures/grammar_activity/` |
+| 14 | `12_tile6_tata_calls.py` | Call the tile 6 core-promoter TATA box per isolate. The element is read off an alignment to a tile6+tile9 extended reference rather than scanned with a PWM — the TF panel has no TBP motif, and the element is positionally fixed with AT-rich decoys elsewhere in the tile. Depends only on `data/`. | `results/isolates/motif_grammar/tile6_tata_calls.tsv` |
+| 15 | `13_tile6_tata_grammar_activity.py` | TATA vs. TATA-less activity **within** each motif grammar, holding the NFKB/SP architecture fixed. Reports clade composition per group, a clade-adjusted model, and every test repeated with the CRF01 lineage removed. **Requires steps 8 and 14.** | `results/isolates/tata_activity/` |
+| 16 | `14_tile6_tata_focus.py` | The same contrast inside one clade **and** one grammar, removing the lineage confounder outright. Collapses duplicate oligos to unique sequences so isolates sharing a tile do not inflate n. **Requires step 15.** | `results/isolates/tata_activity/focus/` |
 | — | `11_nfkb_sp.py` | Standalone QC: do SP/KLF and NFKB/REL hits overlap within tile 6? | `results/isolates/motif_counts/tile6_overlaps_*.tsv` |
 
 ```bash
@@ -286,6 +289,9 @@ python Motifs/code/05_tile6_motif_pos_aligned.py  # step 7 — must precede step
 python Motifs/code/06_tile6_motif_grammar.py      # step 8
 python Motifs/code/07_tile6_plot_grammar_activity.py   # step 9
 ...
+python Motifs/code/12_tile6_tata_calls.py              # step 14
+python Motifs/code/13_tile6_tata_grammar_activity.py   # step 15
+python Motifs/code/14_tile6_tata_focus.py              # step 16 — defaults: clade B, 0011|0111
 ```
 
 **Patient track.** Steps 4, 7 and 8 are re-run against the patient tile set by
@@ -380,6 +386,25 @@ background.
 Downstream, grammar analyses retain only signatures observed in ≥ 10 isolates
 (`--min-n 10`), and SatMut logos are filtered at FDR ≤ 0.1 (`--fdr-max 0.1`)
 where indicated in `SatMut/code/pipeline.txt`.
+
+The tile 6 TATA analysis (steps 14–16) is alignment-based rather than
+PWM-scanned; its parameters are:
+
+| Parameter | Value | Meaning |
+| --- | --- | --- |
+| `TATA_WINDOW` | `[180, 196)` | Reference span read out per isolate (`GCTGCATATAAGCAGC`). Reading a window rather than a fixed offset keeps a 1 bp indel in the flanks from shifting the element out of frame. |
+| `TATA_CORE` / `TATA_ELEMENT` | `[186, 191)` / `TATAA` | Core positions, and the consensus whose presence defines a `TATA` call. |
+| `--tbp-motif` | `MA0108.3` | JASPAR TBP matrix, trimmed to the 5 core positions and scored under the same fixed HIV background as the FIMO scans. Reported as `tbp_score`, not used to make the call. |
+| `--min-identity` / `--min-window-identity` / `--min-core-cov` | `0.60` / `0.50` / `4` | Alignment-quality floors below which an isolate is called `ambiguous` rather than scored. |
+| `--min-n` | `10` | Minimum isolates per (grammar × TATA state) group entering a comparison. |
+| `--dedupe-sequences` | on | Collapse isolates sharing a byte-identical tile to one observation. Both countings are written to the stats tables; `--no-dedupe-sequences` switches back. |
+| `N_PERM` / `N_BOOT` / `SEED` | `10000` / `10000` / `0` | Permutation and bootstrap replicates for the Hodges–Lehmann shift and its CI. The permutation null uses the HL shift, so the estimate, interval and p-value describe the same quantity. |
+
+Grammar-level p-values are BH-adjusted within each (subset, condition). The
+TATA-less group is largely a lineage marker — 244 of 305 isolates are CRF01_AE
+or a CRF01-containing recombinant — so the clade-adjusted, lineage-removed and
+single-clade outputs are the ones to read; see
+[`Motifs/README.md`](Motifs/README.md#tile-6-tata-box).
 
 ---
 
