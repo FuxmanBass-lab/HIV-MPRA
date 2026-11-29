@@ -1,0 +1,18 @@
+/data/library/*.fastq.gz
+/data/samples/*.fastq.gz
+/data/library/*.fasta.gz
+/results/01_match/*
+/results/02_count/*
+/results/03_model/*
+/results/04_compare/*
+/logs/*.err
+/logs/*.out
+/src/05_MPRA_downstream//data/samples/*.fq.gz
+
+# Paper copy: the active config is a copy of one of config/runs/<run>/
+/config/settings.sh
+/config/acc_id.txt
+/config/comparisons.tsv
+
+# OL53 library files: obtain separately (see README.md)
+/data/library/tile_proj_map.tsv

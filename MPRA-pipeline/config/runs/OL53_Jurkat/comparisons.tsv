@@ -1,0 +1,4 @@
+Comparison	Group1	Group2
+TNF_vs_Ctrl	Ctrl_r1,Ctrl_r2,Ctrl_r3,Ctrl_r4,Ctrl_r5	TNF_r1,TNF_r2,TNF_r3,TNF_r4,TNF_r5
+INFg_vs_Ctrl	Ctrl_r1,Ctrl_r2,Ctrl_r3,Ctrl_r4,Ctrl_r5	INFg_r1,INFg_r2,INFg_r3,INFg_r4,INFg_r5
+StimJurkat_vs_Ctrl	Ctrl_r1,Ctrl_r2,Ctrl_r3,Ctrl_r4,Ctrl_r5	JurkatStim_r1,JurkatStim_r2,JurkatStim_r3,JurkatStim_r4,JurkatStim_r5

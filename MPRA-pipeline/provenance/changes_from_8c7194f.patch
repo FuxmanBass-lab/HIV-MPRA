@@ -1,0 +1,133 @@
+diff --git a/setup.sh b/setup.sh
+index a446a1e..b60138b 100755
+--- a/setup.sh
++++ b/setup.sh
+@@ -1,21 +1,5 @@
+ #!/usr/bin/env bash
+ 
+-
+-# auto-detect base directory of the repo
+-BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+-
+-# prompt user for required settings
+-read -p "PROJECT_NAME (e.g. OL49): " PROJECT_NAME
+-read -p "PROJECT_SUFFIX (e.g. trial): " PROJECT_SUFFIX
+-read -p "CONDA_INIT (full path to conda init script): " CONDA_INIT
+-read -p "SCC_PROJ (your SCC project name for qsub): " SCC_PROJ
+-
+-# write user-provided values into config/settings.sh
+-sed -i "s|^export PROJECT_NAME=.*|export PROJECT_NAME=\"$PROJECT_NAME\"|" config/settings.sh
+-sed -i "s|^export PROJECT_SUFFIX=.*|export PROJECT_SUFFIX=\"$PROJECT_SUFFIX\"|" config/settings.sh
+-sed -i "s|^export CONDA_INIT=.*|export CONDA_INIT=\"$CONDA_INIT\"|" config/settings.sh
+-sed -i "s|^export SCC_PROJ=.*|export SCC_PROJ=\"$SCC_PROJ\"|" config/settings.sh
+-
+ # load settings
+ source config/settings.sh
+ 
+diff --git a/src/01_MPRA_match/run_match.sh b/src/01_MPRA_match/run_match.sh
+index 0eec8d3..7a33efb 100755
+--- a/src/01_MPRA_match/run_match.sh
++++ b/src/01_MPRA_match/run_match.sh
+@@ -58,4 +58,4 @@ python3 "$SRC_DIR/01_MPRA_match/match.py" \
+   --out_dir          "$OUTDIR" \
+   --id_out           "$ID_OUT"
+ 
+-echo "MPRAmatch complete; results in $OUTDIR/"
+\ No newline at end of file
++echo "MPRAmatch complete; results in $OUTDIR/"
+diff --git a/src/03_MPRA_model/model.r b/src/03_MPRA_model/model.r
+index ed21b98..e55a22b 100644
+--- a/src/03_MPRA_model/model.r
++++ b/src/03_MPRA_model/model.r
+@@ -497,6 +497,7 @@ dataOut <- function(countsData, attributesData, conditionData, exclList = c(), a
+     write.table(full_outputA, paste0("results/", file_prefix, "_", celltype, "_", fileDate(), ".out"), row.names=F, col.names=T, sep="\t", quote=F)
+ 
+     # Write simplified activity-only table (atomic IDs only)
++    # Base summary activity columns
+     activity_cols <- c("ID",
+                        "ctrl_mean",
+                        "exp_mean",
+@@ -505,7 +506,9 @@ dataOut <- function(countsData, attributesData, conditionData, exclList = c(), a
+                        "stat",
+                        "pvalue",
+                        "padj")
+-    activity_tbl <- full_outputA[, activity_cols, drop=FALSE]
++    activity_tbl <- full_outputA[, activity_cols, drop = FALSE]
++
++    # Expand composite IDs to atomic IDs
+     id_lists_act <- strsplit(gsub("^\\(|\\)$", "", activity_tbl$ID), ";", fixed = TRUE)
+     activity_ct_expanded <- do.call(rbind, lapply(seq_along(id_lists_act), function(i) {
+       ids <- trimws(id_lists_act[[i]])
+@@ -516,6 +519,35 @@ dataOut <- function(countsData, attributesData, conditionData, exclList = c(), a
+         row_new
+       }))
+     }))
++
++    # Add per-replicate activity columns
++    # Activity for each replicate is defined as:
++    #   normalized_count_replicate / mean_normalized_plasmid_count
++    # where the mean is taken across all DNA (plasmid) replicates for that oligo.
++    # counts_norm_sp already contains duplicate-expanded normalized counts
++    # and its rownames are atomic IDs aligned with the activity table IDs.
++    rep_counts <- counts_norm_sp[, exp_cols, drop = FALSE]
++
++    # Compute mean normalized plasmid (DNA) count per oligo
++    plasmid_mean <- rowMeans(counts_norm_sp[, ctrl_cols, drop = FALSE], na.rm = TRUE)
++
++    # Avoid division by zero: set zero means to NA so resulting activity is NA
++    plasmid_mean[plasmid_mean == 0 | is.na(plasmid_mean)] <- NA
++
++    # Convert counts to activity by dividing each column by the plasmid mean
++    rep_counts <- rep_counts / plasmid_mean
++
++    # Prefix columns to clearly indicate these are per-replicate activity values
++    colnames(rep_counts) <- paste0("activity_", colnames(rep_counts))
++    rep_counts$ID <- rownames(rep_counts)
++
++    # Merge replicate activity columns into the expanded activity table
++    activity_ct_expanded <- merge(activity_ct_expanded,
++                                  rep_counts,
++                                  by = "ID",
++                                  all.x = TRUE,
++                                  sort = FALSE)
++
+     write.table(activity_ct_expanded,
+                 file = paste0("results/", file_prefix, "_", celltype, "_activity.tsv"),
+                 sep = "\t", quote = FALSE, row.names = FALSE, col.names = TRUE)
+diff --git a/src/03_MPRA_model/run_model.sh b/src/03_MPRA_model/run_model.sh
+index 7dc493d..f73cb2e 100755
+--- a/src/03_MPRA_model/run_model.sh
++++ b/src/03_MPRA_model/run_model.sh
+@@ -49,7 +49,7 @@ rm -f "${ID_OUT}.proj_list"
+ echo "Splitting reference FASTA by project..."
+ python3 "$SCRIPTS_DIR/map_oligos_proj.py" \
+   --map "$LIBRARY/tile_proj_map.tsv" \
+-  --fasta "$LIBRARY/OL49_reference.fasta.gz" \
++  --fasta "$LIBRARY/OL53_reference.fasta.gz" \
+   --outdir "$MODEL_IN"
+ 
+ # Loop over expected project FASTAs to build combined proj_list
+@@ -90,4 +90,4 @@ EOF
+ 
+ cd "$MODEL_OUT"
+ Rscript "$MODEL_OUT/custom.r"
+-echo "R model run complete!"
+\ No newline at end of file
++echo "R model run complete!"
+diff --git a/src/04_MPRA_compare/compare.r b/src/04_MPRA_compare/compare.r
+index 4a6a31e..2df209d 100644
+--- a/src/04_MPRA_compare/compare.r
++++ b/src/04_MPRA_compare/compare.r
+@@ -38,9 +38,9 @@ rownames(counts_mat) <- df$ID
+ # 2. Loop over provided comparisons
+ for(i in seq_len(nrow(comp))) {
+   comp_name <- comp$Comparison[i]
+-  # split comma-separated sample names and trim whitespace
+-  grp1 <- trimws(unlist(strsplit(comp$Group1[i], ",")))
+-  grp2 <- trimws(unlist(strsplit(comp$Group2[i], ",")))
++  # parse sample names by splitting comma-separated strings
++  grp1 <- unlist(strsplit(comp$Group1[i], ","))
++  grp2 <- unlist(strsplit(comp$Group2[i], ","))
+   samp  <- c(grp1, grp2)
+   # check samples exist
+   missing <- setdiff(samp, colnames(counts_mat))

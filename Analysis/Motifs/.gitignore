@@ -1,0 +1,30 @@
+# results/ IS tracked — see results/README.md. Only scratch output is excluded.
+results/**/fimo_out/
+results/**/*.tmp
+
+# Inputs: exclude by default, then re-include what is needed to run the
+# pipeline end to end. Bulk third-party downloads stay out (data/genomes/ is
+# re-fetched by 00_download_genomes.py); so do files no tracked script reads
+# (sequences_all.tsv, ref_seqs.tsv).
+data/*
+!data/TFs.tsv
+!data/family_precedence.tsv
+!data/family_composites.tsv
+!data/clades.tsv
+!data/sequences.tsv
+!data/ref_seqs_all.tsv
+!data/jaspar2024_human_core.meme
+
+# MPRA activity tables (also deposited in GEO, see Analysis/README.md)
+!data/activity/
+data/activity/*
+!data/activity/*.tsv
+
+# Patient <-> isolate maps and per-tile patient selections
+!data/patients/
+data/patients/*
+!data/patients/*.tsv
+data/patients/*_old.tsv
+
+# Cluster job logs
+/logs/
