@@ -1,0 +1,4 @@
+window_name	window_start	window_end_inclusive	metric	n_in	n_out	delta_median_in_minus_out	p_one_sided_depletion	n_perm_effective
+motifRegion	1486	1506	H(codon)	7	423	-0.573440	0.0249975	10000
+motifRegion	1486	1506	H(AA)	7	423	-0.081462	0.149185	10000
+motifRegion	1486	1506	H(codon|AA)	7	423	-0.248964	0.0620938	10000
