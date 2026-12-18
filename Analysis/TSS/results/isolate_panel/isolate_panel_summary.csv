@@ -1,0 +1,73 @@
+rule,population,replicate,window,N_isolate_IDs,N_engineered_IDs,distinct_sequences,sequences_with_5p_end,pooled_5p_ends,in_window,pct_in_window
+all_reads,natural isolates,pooled,A: j-5..j+2,4336,0,1625,451,155458,121748,78.32
+all_reads,natural isolates,pooled,B: j-4..j+3 (annotated +1 -5..+2),4336,0,1625,451,155458,143181,92.1
+all_reads,natural isolates,pooled,C: j-3..j+3 (HXB2 451-457),4336,0,1625,451,155458,143155,92.09
+all_reads,natural isolates,rep1,A: j-5..j+2,4336,0,1625,331,47691,36748,77.05
+all_reads,natural isolates,rep1,B: j-4..j+3 (annotated +1 -5..+2),4336,0,1625,331,47691,42926,90.01
+all_reads,natural isolates,rep1,C: j-3..j+3 (HXB2 451-457),4336,0,1625,331,47691,42912,89.98
+all_reads,natural isolates,rep2,A: j-5..j+2,4336,0,1625,330,77085,60745,78.8
+all_reads,natural isolates,rep2,B: j-4..j+3 (annotated +1 -5..+2),4336,0,1625,330,77085,71347,92.56
+all_reads,natural isolates,rep2,C: j-3..j+3 (HXB2 451-457),4336,0,1625,330,77085,71337,92.54
+all_reads,natural isolates,rep3,A: j-5..j+2,4336,0,1625,293,30682,24255,79.05
+all_reads,natural isolates,rep3,B: j-4..j+3 (annotated +1 -5..+2),4336,0,1625,293,30682,28908,94.22
+all_reads,natural isolates,rep3,C: j-3..j+3 (HXB2 451-457),4336,0,1625,293,30682,28906,94.21
+all_reads,engineered variants of the reference tile,pooled,A: j-5..j+2,0,571,571,189,180433,135888,75.31
+all_reads,engineered variants of the reference tile,pooled,B: j-4..j+3 (annotated +1 -5..+2),0,571,571,189,180433,171889,95.26
+all_reads,engineered variants of the reference tile,pooled,C: j-3..j+3 (HXB2 451-457),0,571,571,189,180433,171889,95.26
+all_reads,engineered variants of the reference tile,rep1,A: j-5..j+2,0,571,571,155,54211,39266,72.43
+all_reads,engineered variants of the reference tile,rep1,B: j-4..j+3 (annotated +1 -5..+2),0,571,571,155,54211,50638,93.41
+all_reads,engineered variants of the reference tile,rep1,C: j-3..j+3 (HXB2 451-457),0,571,571,155,54211,50638,93.41
+all_reads,engineered variants of the reference tile,rep2,A: j-5..j+2,0,571,571,148,93597,71835,76.75
+all_reads,engineered variants of the reference tile,rep2,B: j-4..j+3 (annotated +1 -5..+2),0,571,571,148,93597,89912,96.06
+all_reads,engineered variants of the reference tile,rep2,C: j-3..j+3 (HXB2 451-457),0,571,571,148,93597,89912,96.06
+all_reads,engineered variants of the reference tile,rep3,A: j-5..j+2,0,571,571,135,32625,24787,75.98
+all_reads,engineered variants of the reference tile,rep3,B: j-4..j+3 (annotated +1 -5..+2),0,571,571,135,32625,31339,96.06
+all_reads,engineered variants of the reference tile,rep3,C: j-3..j+3 (HXB2 451-457),0,571,571,135,32625,31339,96.06
+all_reads,natural isolates + engineered variants,pooled,A: j-5..j+2,4336,571,2196,640,335891,257636,76.7
+all_reads,natural isolates + engineered variants,pooled,B: j-4..j+3 (annotated +1 -5..+2),4336,571,2196,640,335891,315070,93.8
+all_reads,natural isolates + engineered variants,pooled,C: j-3..j+3 (HXB2 451-457),4336,571,2196,640,335891,315044,93.79
+all_reads,natural isolates + engineered variants,rep1,A: j-5..j+2,4336,571,2196,486,101902,76014,74.6
+all_reads,natural isolates + engineered variants,rep1,B: j-4..j+3 (annotated +1 -5..+2),4336,571,2196,486,101902,93564,91.82
+all_reads,natural isolates + engineered variants,rep1,C: j-3..j+3 (HXB2 451-457),4336,571,2196,486,101902,93550,91.8
+all_reads,natural isolates + engineered variants,rep2,A: j-5..j+2,4336,571,2196,478,170682,132580,77.68
+all_reads,natural isolates + engineered variants,rep2,B: j-4..j+3 (annotated +1 -5..+2),4336,571,2196,478,170682,161259,94.48
+all_reads,natural isolates + engineered variants,rep2,C: j-3..j+3 (HXB2 451-457),4336,571,2196,478,170682,161249,94.47
+all_reads,natural isolates + engineered variants,rep3,A: j-5..j+2,4336,571,2196,428,63307,49042,77.47
+all_reads,natural isolates + engineered variants,rep3,B: j-4..j+3 (annotated +1 -5..+2),4336,571,2196,428,63307,60247,95.17
+all_reads,natural isolates + engineered variants,rep3,C: j-3..j+3 (HXB2 451-457),4336,571,2196,428,63307,60245,95.16
+umi_only,natural isolates,pooled,A: j-5..j+2,4336,0,1625,451,11227,7028,62.6
+umi_only,natural isolates,pooled,B: j-4..j+3 (annotated +1 -5..+2),4336,0,1625,451,11227,9895,88.14
+umi_only,natural isolates,pooled,C: j-3..j+3 (HXB2 451-457),4336,0,1625,451,11227,9881,88.01
+umi_only,natural isolates,rep1,A: j-5..j+2,4336,0,1625,331,4048,2478,61.22
+umi_only,natural isolates,rep1,B: j-4..j+3 (annotated +1 -5..+2),4336,0,1625,331,4048,3517,86.88
+umi_only,natural isolates,rep1,C: j-3..j+3 (HXB2 451-457),4336,0,1625,331,4048,3508,86.66
+umi_only,natural isolates,rep2,A: j-5..j+2,4336,0,1625,330,4215,2659,63.08
+umi_only,natural isolates,rep2,B: j-4..j+3 (annotated +1 -5..+2),4336,0,1625,330,4215,3710,88.02
+umi_only,natural isolates,rep2,C: j-3..j+3 (HXB2 451-457),4336,0,1625,330,4215,3707,87.95
+umi_only,natural isolates,rep3,A: j-5..j+2,4336,0,1625,293,2964,1891,63.8
+umi_only,natural isolates,rep3,B: j-4..j+3 (annotated +1 -5..+2),4336,0,1625,293,2964,2668,90.01
+umi_only,natural isolates,rep3,C: j-3..j+3 (HXB2 451-457),4336,0,1625,293,2964,2666,89.95
+umi_only,engineered variants of the reference tile,pooled,A: j-5..j+2,0,571,571,189,14708,9224,62.71
+umi_only,engineered variants of the reference tile,pooled,B: j-4..j+3 (annotated +1 -5..+2),0,571,571,189,14708,13836,94.07
+umi_only,engineered variants of the reference tile,pooled,C: j-3..j+3 (HXB2 451-457),0,571,571,189,14708,13836,94.07
+umi_only,engineered variants of the reference tile,rep1,A: j-5..j+2,0,571,571,155,5131,3111,60.63
+umi_only,engineered variants of the reference tile,rep1,B: j-4..j+3 (annotated +1 -5..+2),0,571,571,155,5131,4731,92.2
+umi_only,engineered variants of the reference tile,rep1,C: j-3..j+3 (HXB2 451-457),0,571,571,155,5131,4731,92.2
+umi_only,engineered variants of the reference tile,rep2,A: j-5..j+2,0,571,571,148,5818,3718,63.91
+umi_only,engineered variants of the reference tile,rep2,B: j-4..j+3 (annotated +1 -5..+2),0,571,571,148,5818,5514,94.77
+umi_only,engineered variants of the reference tile,rep2,C: j-3..j+3 (HXB2 451-457),0,571,571,148,5818,5514,94.77
+umi_only,engineered variants of the reference tile,rep3,A: j-5..j+2,0,571,571,135,3759,2395,63.71
+umi_only,engineered variants of the reference tile,rep3,B: j-4..j+3 (annotated +1 -5..+2),0,571,571,135,3759,3591,95.53
+umi_only,engineered variants of the reference tile,rep3,C: j-3..j+3 (HXB2 451-457),0,571,571,135,3759,3591,95.53
+umi_only,natural isolates + engineered variants,pooled,A: j-5..j+2,4336,571,2196,640,25935,16252,62.66
+umi_only,natural isolates + engineered variants,pooled,B: j-4..j+3 (annotated +1 -5..+2),4336,571,2196,640,25935,23731,91.5
+umi_only,natural isolates + engineered variants,pooled,C: j-3..j+3 (HXB2 451-457),4336,571,2196,640,25935,23717,91.45
+umi_only,natural isolates + engineered variants,rep1,A: j-5..j+2,4336,571,2196,486,9179,5589,60.89
+umi_only,natural isolates + engineered variants,rep1,B: j-4..j+3 (annotated +1 -5..+2),4336,571,2196,486,9179,8248,89.86
+umi_only,natural isolates + engineered variants,rep1,C: j-3..j+3 (HXB2 451-457),4336,571,2196,486,9179,8239,89.76
+umi_only,natural isolates + engineered variants,rep2,A: j-5..j+2,4336,571,2196,478,10033,6377,63.56
+umi_only,natural isolates + engineered variants,rep2,B: j-4..j+3 (annotated +1 -5..+2),4336,571,2196,478,10033,9224,91.94
+umi_only,natural isolates + engineered variants,rep2,C: j-3..j+3 (HXB2 451-457),4336,571,2196,478,10033,9221,91.91
+umi_only,natural isolates + engineered variants,rep3,A: j-5..j+2,4336,571,2196,428,6723,4286,63.75
+umi_only,natural isolates + engineered variants,rep3,B: j-4..j+3 (annotated +1 -5..+2),4336,571,2196,428,6723,6259,93.1
+umi_only,natural isolates + engineered variants,rep3,C: j-3..j+3 (HXB2 451-457),4336,571,2196,428,6723,6257,93.07

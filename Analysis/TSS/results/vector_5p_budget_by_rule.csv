@@ -1,0 +1,19 @@
+rule,feature,ends_5p,pct_placed,placed_total
+all_reads,tested oligo,1632413,49.55,3294616
+all_reads,oligo 3′ adapter,534523,16.22,3294616
+all_reads,vector linker,770467,23.39,3294616
+all_reads,minP TATA box,47689,1.45,3294616
+all_reads,minP TATA->+1,74882,2.27,3294616
+all_reads,annotated minP +1 ±10 nt,102620,3.11,3294616
+all_reads,minP +1 -> GFP ATG,79052,2.4,3294616
+all_reads,GFP CDS to RT primer,155590,4.72,3294616
+all_reads,RT primer onward,0,0.0,3294616
+umi_only,tested oligo,142576,81.42,175118
+umi_only,oligo 3′ adapter,9870,5.64,175118
+umi_only,vector linker,14846,8.48,175118
+umi_only,minP TATA box,1006,0.57,175118
+umi_only,minP TATA->+1,1635,0.93,175118
+umi_only,annotated minP +1 ±10 nt,2171,1.24,175118
+umi_only,minP +1 -> GFP ATG,1776,1.01,175118
+umi_only,GFP CDS to RT primer,3409,1.95,175118
+umi_only,RT primer onward,0,0.0,175118

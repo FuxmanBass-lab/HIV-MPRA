@@ -4,7 +4,7 @@ Analysis code for the manuscript:
 
 > **Cis-regulatory architecture shapes HIV transcription within individuals and across global viral diversity**
 
-Four analysis modules produce the figures and statistics from processed MPRA
+Five analysis modules produce the figures and statistics from processed MPRA
 activity tables and HIV-1 sequence alignments. [`Preprocessing/`](Preprocessing/)
 records how those tables were derived from the MPRA pipeline's output.
 
@@ -35,13 +35,14 @@ directory (see [Working directories](#working-directories)).
 | [`Motifs/`](Motifs/) | TF motif scanning across isolate tiles with FIMO, family assignment and de-duplication, motif "grammar" (combinations of canonical binding sites) per isolate, association of grammars with MPRA activity across stimulation conditions and across people with HIV, and a core-promoter TATA-box contrast within fixed grammars. | TF motif content and motif grammar vs. activity |
 | [`Entropy/`](Entropy/) | Sequence-conservation analyses on LANL HIV-1 alignments: per-site nucleotide and amino-acid entropy relative to HXB2, and synonymous-leaning diversity (SLD) tested against motif positions. | Conservation of regulatory sequence |
 | [`Cohort/`](Cohort/) | Activity summarised by clade across the isolate panel and by individual within the cohort of people with HIV: clade-stratified activation dot heatmaps, DNA/RNA-stratified patient matrices and scatter plots, and MAFFT-aligned per-patient sequence heatmaps paired with log2 fold-change panels. | Clade- and patient-level variation |
+| [`TSS/`](TSS/) | Transcription start sites of the reporter transcripts, mapped by template-switching (TSO) sequencing of the OL53 run: where a tested HIV element's transcription actually initiates — inside the 200 nt element or at the vector's minimal promoter. Reads the TSO libraries; the per-tile tables in `results/` are committed. | Mapping of transcription initiation |
 | [`Preprocessing/`](Preprocessing/) | How the committed activity tables were derived from the MPRA pipeline's output: the OL53 run configuration, and the filter that restricts the multi-virus library's tables to HIV oligos plus library controls. Not needed to run the other modules. | MPRA data analysis |
 
 <!-- The "Manuscript section" column above describes what each module analyses;
      it is not a figure-by-figure mapping. Update it to match the final section
      titles before submission. -->
 
-Each of the four analysis modules follows the same layout:
+Each of the five analysis modules follows the same layout:
 
 ```
 <Module>/
@@ -66,6 +67,7 @@ read its outputs — start there for anything module-specific:
 | [`Motifs/README.md`](Motifs/README.md) | TF panel, how a scan hit becomes a call, the tile 6/13 grammar bins, the tile 6 TATA box and what confounds it, results tree |
 | [`Entropy/README.md`](Entropy/README.md) | regions analysed, the SLD entropy decomposition |
 | [`Cohort/README.md`](Cohort/README.md) | the clade and per-participant summaries, and the input table they need |
+| [`TSS/README.md`](TSS/README.md) | the 5′-end mapping rules, the two counting rules, the denominators and background, the isolate-panel window |
 | [`Preprocessing/README.md`](Preprocessing/README.md) | pipeline output → the committed tables: the pinned pipeline version, re-running it for OL53, and the HIV-only filter |
 
 Also: [`SatMut/data/README.md`](SatMut/data/README.md) (input schema and the
@@ -128,8 +130,12 @@ co-installable in `mpra-env`. Pick whichever of these fits your system —
 
 ## Data availability
 
-MPRA read counts and processed activity tables are deposited in NCBI GEO under
-accession **[GSE326900](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326900)**.
+Two NCBI GEO accessions cover the sequencing behind these analyses:
+
+| Accession | Holds | Needed by |
+| --- | --- | --- |
+| **[GSE326900](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326900)** | MPRA read counts, processed activity tables, and the OL53 library definition | `MPRA-pipeline/` |
+| **[GSE361099](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE361099)** | The 5′ (TSO) and 3′ sequencing libraries for the start-site analysis | `TSS/` steps 0-2 and 5 |
 
 > **Note for reviewers and editors.** GSE326900 is private until its scheduled
 > release on **1 April 2027**. Use the secure reviewer token supplied with the
@@ -167,6 +173,7 @@ statistic.
 | Input | Obtain from | Place at |
 | --- | --- | --- |
 | Raw sequencing reads and count tables | [GSE326900](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326900) | — |
+| TSO 5′ and 3′ sequencing libraries (`TSS/` only) | [GSE361099](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE361099) | — |
 | Full isolate genomes (only for re-deriving the background model) | NCBI, via `Motifs/code/00_download_genomes.py` | `Motifs/data/genomes/` |
 
 ### What is and is not committed
@@ -180,6 +187,7 @@ it is committed so the outputs can be browsed without running anything:
 | `Entropy/` | all of `results/` — alignment windows, conservation and SLD tables, figures | — |
 | `SatMut/` | `results/logos_effect/`, `results/logos_lolipop_jurkat/`, `results/logos_lolipop_T/` | `data/filtered/`, `data/complete/`, `results/delta_activity/`, `results/satmut_stats/`, `results/logos_ic/` |
 | `Cohort/` | `data/` and all of `results/` | — |
+| `TSS/` | `data/` and all of `results/` — per-tile 5′-end tables, rates, vector budget, GGG control, isolate panel, TSS-map figures | `work/` (per-oligo mapping of the whole library); the `fig_plasmid_5p_map_*` figures, which step 4 regenerates |
 
 ### Expected input schemas
 
@@ -230,7 +238,7 @@ length, including an HXB2 / K03455 reference record).
 
 ## Execution order
 
-The four modules are **independent of one another** and can be run in any order —
+The five modules are **independent of one another** and can be run in any order —
 no module reads another's output. (`Entropy/` overlays motif positions on its
 conservation plots, but reads them from the pre-computed
 `Entropy/data/env{1,2}_motifs.json`, not from `Motifs/results/`.) Within a
@@ -340,6 +348,22 @@ All three read the same input
 (`Cohort/data/patient_isolates_metadata_psdcountactivity.csv`, included in the
 repository) and are independent of each other. See
 [`Cohort/README.md`](Cohort/README.md).
+
+### 5. TSS
+
+Steps 0-2 and 5 need the raw TSO reads (GEO GSE361099) and the OL53 library
+files produced by `MPRA-pipeline/`; step 4 redraws every figure from the
+committed tables alone, so it runs with no inputs to fetch:
+
+```bash
+python TSS/code/04_figures.py            # reads only the committed results/
+```
+
+The full chain, with paths supplied as environment variables, is
+[`TSS/code/run.sh`](TSS/code/run.sh); step 1 takes about 3 minutes over the
+~25 M reads of the three 5′ libraries and step 2 about 11 minutes over the
+~180 M reads of the three 3′ libraries. `--max-reads N` runs a smoke test on
+the first N reads. See [`TSS/README.md`](TSS/README.md).
 
 ---
 

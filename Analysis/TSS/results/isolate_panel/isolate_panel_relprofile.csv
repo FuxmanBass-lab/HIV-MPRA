@@ -1,0 +1,583 @@
+population,rule,rel_to_j,count
+natural isolates,all_reads,-77,1
+natural isolates,all_reads,-76,82
+natural isolates,all_reads,-73,1
+natural isolates,all_reads,-64,2
+natural isolates,all_reads,-63,11
+natural isolates,all_reads,-62,74
+natural isolates,all_reads,-59,23
+natural isolates,all_reads,-58,76
+natural isolates,all_reads,-57,79
+natural isolates,all_reads,-56,14
+natural isolates,all_reads,-53,2
+natural isolates,all_reads,-52,3
+natural isolates,all_reads,-51,10
+natural isolates,all_reads,-49,1
+natural isolates,all_reads,-48,2
+natural isolates,all_reads,-47,1
+natural isolates,all_reads,-46,2
+natural isolates,all_reads,-45,3
+natural isolates,all_reads,-44,101
+natural isolates,all_reads,-43,1
+natural isolates,all_reads,-41,4
+natural isolates,all_reads,-40,12
+natural isolates,all_reads,-39,1
+natural isolates,all_reads,-37,1
+natural isolates,all_reads,-34,26
+natural isolates,all_reads,-32,8
+natural isolates,all_reads,-31,249
+natural isolates,all_reads,-30,421
+natural isolates,all_reads,-29,402
+natural isolates,all_reads,-28,158
+natural isolates,all_reads,-27,13
+natural isolates,all_reads,-22,105
+natural isolates,all_reads,-21,22
+natural isolates,all_reads,-20,2
+natural isolates,all_reads,-18,1
+natural isolates,all_reads,-17,3
+natural isolates,all_reads,-14,19
+natural isolates,all_reads,-13,2
+natural isolates,all_reads,-12,2
+natural isolates,all_reads,-10,47
+natural isolates,all_reads,-9,1
+natural isolates,all_reads,-8,54
+natural isolates,all_reads,-6,18
+natural isolates,all_reads,-4,26
+natural isolates,all_reads,-3,307
+natural isolates,all_reads,-2,3898
+natural isolates,all_reads,-1,86150
+natural isolates,all_reads,0,9642
+natural isolates,all_reads,1,12191
+natural isolates,all_reads,2,9534
+natural isolates,all_reads,3,21433
+natural isolates,all_reads,4,1959
+natural isolates,all_reads,5,542
+natural isolates,all_reads,7,7
+natural isolates,all_reads,8,37
+natural isolates,all_reads,9,290
+natural isolates,all_reads,10,207
+natural isolates,all_reads,12,34
+natural isolates,all_reads,13,260
+natural isolates,all_reads,14,5
+natural isolates,all_reads,16,37
+natural isolates,all_reads,18,5
+natural isolates,all_reads,19,21
+natural isolates,all_reads,20,6
+natural isolates,all_reads,21,19
+natural isolates,all_reads,22,11
+natural isolates,all_reads,23,26
+natural isolates,all_reads,24,21
+natural isolates,all_reads,25,16
+natural isolates,all_reads,26,1
+natural isolates,all_reads,28,95
+natural isolates,all_reads,29,56
+natural isolates,all_reads,30,1027
+natural isolates,all_reads,31,1949
+natural isolates,all_reads,32,327
+natural isolates,all_reads,33,342
+natural isolates,all_reads,34,509
+natural isolates,all_reads,35,11
+natural isolates,all_reads,36,4
+natural isolates,all_reads,40,2
+natural isolates,all_reads,44,1
+natural isolates,all_reads,48,5
+natural isolates,all_reads,49,20
+natural isolates,all_reads,50,12
+natural isolates,all_reads,52,71
+natural isolates,all_reads,53,107
+natural isolates,all_reads,54,55
+natural isolates,all_reads,62,2
+natural isolates,all_reads,66,2
+natural isolates,all_reads,67,8
+natural isolates,all_reads,68,179
+natural isolates,all_reads,69,41
+natural isolates,all_reads,70,27
+natural isolates,all_reads,72,175
+natural isolates,all_reads,73,6
+natural isolates,all_reads,76,3
+natural isolates,all_reads,78,1
+natural isolates,all_reads,79,279
+natural isolates,all_reads,80,19
+natural isolates,all_reads,81,16
+natural isolates,all_reads,82,21
+natural isolates,all_reads,83,6
+natural isolates,all_reads,84,39
+natural isolates,all_reads,85,1
+natural isolates,all_reads,86,41
+natural isolates,all_reads,87,452
+natural isolates,all_reads,88,179
+natural isolates,all_reads,89,268
+natural isolates,all_reads,91,3
+natural isolates,all_reads,93,4
+natural isolates,all_reads,94,53
+natural isolates,all_reads,95,3
+natural isolates,all_reads,96,162
+natural isolates,all_reads,97,41
+natural isolates,all_reads,98,89
+natural isolates,umi_only,-77,1
+natural isolates,umi_only,-76,5
+natural isolates,umi_only,-73,1
+natural isolates,umi_only,-64,2
+natural isolates,umi_only,-63,2
+natural isolates,umi_only,-62,11
+natural isolates,umi_only,-59,10
+natural isolates,umi_only,-58,28
+natural isolates,umi_only,-57,30
+natural isolates,umi_only,-56,12
+natural isolates,umi_only,-53,2
+natural isolates,umi_only,-52,2
+natural isolates,umi_only,-51,8
+natural isolates,umi_only,-49,1
+natural isolates,umi_only,-48,1
+natural isolates,umi_only,-47,1
+natural isolates,umi_only,-46,2
+natural isolates,umi_only,-45,1
+natural isolates,umi_only,-44,12
+natural isolates,umi_only,-43,1
+natural isolates,umi_only,-41,4
+natural isolates,umi_only,-40,5
+natural isolates,umi_only,-39,1
+natural isolates,umi_only,-37,1
+natural isolates,umi_only,-34,2
+natural isolates,umi_only,-32,1
+natural isolates,umi_only,-31,5
+natural isolates,umi_only,-30,23
+natural isolates,umi_only,-29,33
+natural isolates,umi_only,-28,24
+natural isolates,umi_only,-27,13
+natural isolates,umi_only,-22,12
+natural isolates,umi_only,-21,6
+natural isolates,umi_only,-20,2
+natural isolates,umi_only,-18,1
+natural isolates,umi_only,-17,1
+natural isolates,umi_only,-14,1
+natural isolates,umi_only,-13,1
+natural isolates,umi_only,-12,1
+natural isolates,umi_only,-10,3
+natural isolates,umi_only,-9,1
+natural isolates,umi_only,-8,3
+natural isolates,umi_only,-6,5
+natural isolates,umi_only,-4,14
+natural isolates,umi_only,-3,11
+natural isolates,umi_only,-2,582
+natural isolates,umi_only,-1,3913
+natural isolates,umi_only,0,1166
+natural isolates,umi_only,1,767
+natural isolates,umi_only,2,575
+natural isolates,umi_only,3,2867
+natural isolates,umi_only,4,357
+natural isolates,umi_only,5,60
+natural isolates,umi_only,7,2
+natural isolates,umi_only,8,6
+natural isolates,umi_only,9,12
+natural isolates,umi_only,10,10
+natural isolates,umi_only,12,6
+natural isolates,umi_only,13,25
+natural isolates,umi_only,14,4
+natural isolates,umi_only,16,3
+natural isolates,umi_only,18,2
+natural isolates,umi_only,19,6
+natural isolates,umi_only,20,2
+natural isolates,umi_only,21,5
+natural isolates,umi_only,22,2
+natural isolates,umi_only,23,3
+natural isolates,umi_only,24,6
+natural isolates,umi_only,25,2
+natural isolates,umi_only,26,1
+natural isolates,umi_only,28,7
+natural isolates,umi_only,29,11
+natural isolates,umi_only,30,63
+natural isolates,umi_only,31,81
+natural isolates,umi_only,32,28
+natural isolates,umi_only,33,32
+natural isolates,umi_only,34,83
+natural isolates,umi_only,35,3
+natural isolates,umi_only,36,4
+natural isolates,umi_only,40,2
+natural isolates,umi_only,44,1
+natural isolates,umi_only,48,2
+natural isolates,umi_only,49,2
+natural isolates,umi_only,50,6
+natural isolates,umi_only,52,4
+natural isolates,umi_only,53,21
+natural isolates,umi_only,54,13
+natural isolates,umi_only,62,2
+natural isolates,umi_only,66,2
+natural isolates,umi_only,67,1
+natural isolates,umi_only,68,8
+natural isolates,umi_only,69,5
+natural isolates,umi_only,70,3
+natural isolates,umi_only,72,5
+natural isolates,umi_only,73,4
+natural isolates,umi_only,76,2
+natural isolates,umi_only,78,1
+natural isolates,umi_only,79,4
+natural isolates,umi_only,80,1
+natural isolates,umi_only,81,1
+natural isolates,umi_only,82,3
+natural isolates,umi_only,83,2
+natural isolates,umi_only,84,2
+natural isolates,umi_only,85,1
+natural isolates,umi_only,86,5
+natural isolates,umi_only,87,25
+natural isolates,umi_only,88,20
+natural isolates,umi_only,89,21
+natural isolates,umi_only,91,2
+natural isolates,umi_only,93,4
+natural isolates,umi_only,94,4
+natural isolates,umi_only,95,3
+natural isolates,umi_only,96,12
+natural isolates,umi_only,97,4
+natural isolates,umi_only,98,26
+engineered variants of the reference tile,all_reads,-65,3
+engineered variants of the reference tile,all_reads,-62,45
+engineered variants of the reference tile,all_reads,-61,4
+engineered variants of the reference tile,all_reads,-59,2
+engineered variants of the reference tile,all_reads,-58,320
+engineered variants of the reference tile,all_reads,-57,169
+engineered variants of the reference tile,all_reads,-56,26
+engineered variants of the reference tile,all_reads,-54,6
+engineered variants of the reference tile,all_reads,-51,10
+engineered variants of the reference tile,all_reads,-49,1
+engineered variants of the reference tile,all_reads,-46,4
+engineered variants of the reference tile,all_reads,-39,125
+engineered variants of the reference tile,all_reads,-31,189
+engineered variants of the reference tile,all_reads,-30,2
+engineered variants of the reference tile,all_reads,-29,99
+engineered variants of the reference tile,all_reads,-28,49
+engineered variants of the reference tile,all_reads,-27,3
+engineered variants of the reference tile,all_reads,-22,2
+engineered variants of the reference tile,all_reads,-10,48
+engineered variants of the reference tile,all_reads,-8,8
+engineered variants of the reference tile,all_reads,-3,6
+engineered variants of the reference tile,all_reads,-2,3458
+engineered variants of the reference tile,all_reads,-1,76966
+engineered variants of the reference tile,all_reads,0,26990
+engineered variants of the reference tile,all_reads,1,17074
+engineered variants of the reference tile,all_reads,2,11394
+engineered variants of the reference tile,all_reads,3,36001
+engineered variants of the reference tile,all_reads,4,1230
+engineered variants of the reference tile,all_reads,5,84
+engineered variants of the reference tile,all_reads,6,4
+engineered variants of the reference tile,all_reads,7,3
+engineered variants of the reference tile,all_reads,8,86
+engineered variants of the reference tile,all_reads,9,12
+engineered variants of the reference tile,all_reads,13,183
+engineered variants of the reference tile,all_reads,14,97
+engineered variants of the reference tile,all_reads,16,44
+engineered variants of the reference tile,all_reads,17,69
+engineered variants of the reference tile,all_reads,18,269
+engineered variants of the reference tile,all_reads,19,51
+engineered variants of the reference tile,all_reads,20,120
+engineered variants of the reference tile,all_reads,21,1
+engineered variants of the reference tile,all_reads,23,63
+engineered variants of the reference tile,all_reads,24,105
+engineered variants of the reference tile,all_reads,29,48
+engineered variants of the reference tile,all_reads,30,4
+engineered variants of the reference tile,all_reads,31,3752
+engineered variants of the reference tile,all_reads,32,393
+engineered variants of the reference tile,all_reads,50,1
+engineered variants of the reference tile,all_reads,54,10
+engineered variants of the reference tile,all_reads,72,8
+engineered variants of the reference tile,all_reads,73,1
+engineered variants of the reference tile,all_reads,76,6
+engineered variants of the reference tile,all_reads,84,2
+engineered variants of the reference tile,all_reads,87,28
+engineered variants of the reference tile,all_reads,88,671
+engineered variants of the reference tile,all_reads,89,84
+engineered variants of the reference tile,umi_only,-65,3
+engineered variants of the reference tile,umi_only,-62,15
+engineered variants of the reference tile,umi_only,-61,3
+engineered variants of the reference tile,umi_only,-59,1
+engineered variants of the reference tile,umi_only,-58,68
+engineered variants of the reference tile,umi_only,-57,60
+engineered variants of the reference tile,umi_only,-56,16
+engineered variants of the reference tile,umi_only,-54,1
+engineered variants of the reference tile,umi_only,-51,8
+engineered variants of the reference tile,umi_only,-49,1
+engineered variants of the reference tile,umi_only,-46,2
+engineered variants of the reference tile,umi_only,-39,7
+engineered variants of the reference tile,umi_only,-31,14
+engineered variants of the reference tile,umi_only,-30,2
+engineered variants of the reference tile,umi_only,-29,8
+engineered variants of the reference tile,umi_only,-28,15
+engineered variants of the reference tile,umi_only,-27,3
+engineered variants of the reference tile,umi_only,-22,1
+engineered variants of the reference tile,umi_only,-10,4
+engineered variants of the reference tile,umi_only,-8,2
+engineered variants of the reference tile,umi_only,-3,6
+engineered variants of the reference tile,umi_only,-2,838
+engineered variants of the reference tile,umi_only,-1,3920
+engineered variants of the reference tile,umi_only,0,2279
+engineered variants of the reference tile,umi_only,1,1259
+engineered variants of the reference tile,umi_only,2,922
+engineered variants of the reference tile,umi_only,3,4612
+engineered variants of the reference tile,umi_only,4,232
+engineered variants of the reference tile,umi_only,5,23
+engineered variants of the reference tile,umi_only,6,4
+engineered variants of the reference tile,umi_only,7,1
+engineered variants of the reference tile,umi_only,8,10
+engineered variants of the reference tile,umi_only,9,7
+engineered variants of the reference tile,umi_only,13,14
+engineered variants of the reference tile,umi_only,14,17
+engineered variants of the reference tile,umi_only,16,7
+engineered variants of the reference tile,umi_only,17,7
+engineered variants of the reference tile,umi_only,18,8
+engineered variants of the reference tile,umi_only,19,6
+engineered variants of the reference tile,umi_only,20,6
+engineered variants of the reference tile,umi_only,21,1
+engineered variants of the reference tile,umi_only,23,17
+engineered variants of the reference tile,umi_only,24,13
+engineered variants of the reference tile,umi_only,29,4
+engineered variants of the reference tile,umi_only,30,3
+engineered variants of the reference tile,umi_only,31,177
+engineered variants of the reference tile,umi_only,32,28
+engineered variants of the reference tile,umi_only,50,1
+engineered variants of the reference tile,umi_only,54,8
+engineered variants of the reference tile,umi_only,72,1
+engineered variants of the reference tile,umi_only,73,1
+engineered variants of the reference tile,umi_only,76,2
+engineered variants of the reference tile,umi_only,84,1
+engineered variants of the reference tile,umi_only,87,1
+engineered variants of the reference tile,umi_only,88,28
+engineered variants of the reference tile,umi_only,89,10
+natural isolates + engineered variants,all_reads,-77,1
+natural isolates + engineered variants,all_reads,-76,82
+natural isolates + engineered variants,all_reads,-73,1
+natural isolates + engineered variants,all_reads,-65,3
+natural isolates + engineered variants,all_reads,-64,2
+natural isolates + engineered variants,all_reads,-63,11
+natural isolates + engineered variants,all_reads,-62,119
+natural isolates + engineered variants,all_reads,-61,4
+natural isolates + engineered variants,all_reads,-59,25
+natural isolates + engineered variants,all_reads,-58,396
+natural isolates + engineered variants,all_reads,-57,248
+natural isolates + engineered variants,all_reads,-56,40
+natural isolates + engineered variants,all_reads,-54,6
+natural isolates + engineered variants,all_reads,-53,2
+natural isolates + engineered variants,all_reads,-52,3
+natural isolates + engineered variants,all_reads,-51,20
+natural isolates + engineered variants,all_reads,-49,2
+natural isolates + engineered variants,all_reads,-48,2
+natural isolates + engineered variants,all_reads,-47,1
+natural isolates + engineered variants,all_reads,-46,6
+natural isolates + engineered variants,all_reads,-45,3
+natural isolates + engineered variants,all_reads,-44,101
+natural isolates + engineered variants,all_reads,-43,1
+natural isolates + engineered variants,all_reads,-41,4
+natural isolates + engineered variants,all_reads,-40,12
+natural isolates + engineered variants,all_reads,-39,126
+natural isolates + engineered variants,all_reads,-37,1
+natural isolates + engineered variants,all_reads,-34,26
+natural isolates + engineered variants,all_reads,-32,8
+natural isolates + engineered variants,all_reads,-31,438
+natural isolates + engineered variants,all_reads,-30,423
+natural isolates + engineered variants,all_reads,-29,501
+natural isolates + engineered variants,all_reads,-28,207
+natural isolates + engineered variants,all_reads,-27,16
+natural isolates + engineered variants,all_reads,-22,107
+natural isolates + engineered variants,all_reads,-21,22
+natural isolates + engineered variants,all_reads,-20,2
+natural isolates + engineered variants,all_reads,-18,1
+natural isolates + engineered variants,all_reads,-17,3
+natural isolates + engineered variants,all_reads,-14,19
+natural isolates + engineered variants,all_reads,-13,2
+natural isolates + engineered variants,all_reads,-12,2
+natural isolates + engineered variants,all_reads,-10,95
+natural isolates + engineered variants,all_reads,-9,1
+natural isolates + engineered variants,all_reads,-8,62
+natural isolates + engineered variants,all_reads,-6,18
+natural isolates + engineered variants,all_reads,-4,26
+natural isolates + engineered variants,all_reads,-3,313
+natural isolates + engineered variants,all_reads,-2,7356
+natural isolates + engineered variants,all_reads,-1,163116
+natural isolates + engineered variants,all_reads,0,36632
+natural isolates + engineered variants,all_reads,1,29265
+natural isolates + engineered variants,all_reads,2,20928
+natural isolates + engineered variants,all_reads,3,57434
+natural isolates + engineered variants,all_reads,4,3189
+natural isolates + engineered variants,all_reads,5,626
+natural isolates + engineered variants,all_reads,6,4
+natural isolates + engineered variants,all_reads,7,10
+natural isolates + engineered variants,all_reads,8,123
+natural isolates + engineered variants,all_reads,9,302
+natural isolates + engineered variants,all_reads,10,207
+natural isolates + engineered variants,all_reads,12,34
+natural isolates + engineered variants,all_reads,13,443
+natural isolates + engineered variants,all_reads,14,102
+natural isolates + engineered variants,all_reads,16,81
+natural isolates + engineered variants,all_reads,17,69
+natural isolates + engineered variants,all_reads,18,274
+natural isolates + engineered variants,all_reads,19,72
+natural isolates + engineered variants,all_reads,20,126
+natural isolates + engineered variants,all_reads,21,20
+natural isolates + engineered variants,all_reads,22,11
+natural isolates + engineered variants,all_reads,23,89
+natural isolates + engineered variants,all_reads,24,126
+natural isolates + engineered variants,all_reads,25,16
+natural isolates + engineered variants,all_reads,26,1
+natural isolates + engineered variants,all_reads,28,95
+natural isolates + engineered variants,all_reads,29,104
+natural isolates + engineered variants,all_reads,30,1031
+natural isolates + engineered variants,all_reads,31,5701
+natural isolates + engineered variants,all_reads,32,720
+natural isolates + engineered variants,all_reads,33,342
+natural isolates + engineered variants,all_reads,34,509
+natural isolates + engineered variants,all_reads,35,11
+natural isolates + engineered variants,all_reads,36,4
+natural isolates + engineered variants,all_reads,40,2
+natural isolates + engineered variants,all_reads,44,1
+natural isolates + engineered variants,all_reads,48,5
+natural isolates + engineered variants,all_reads,49,20
+natural isolates + engineered variants,all_reads,50,13
+natural isolates + engineered variants,all_reads,52,71
+natural isolates + engineered variants,all_reads,53,107
+natural isolates + engineered variants,all_reads,54,65
+natural isolates + engineered variants,all_reads,62,2
+natural isolates + engineered variants,all_reads,66,2
+natural isolates + engineered variants,all_reads,67,8
+natural isolates + engineered variants,all_reads,68,179
+natural isolates + engineered variants,all_reads,69,41
+natural isolates + engineered variants,all_reads,70,27
+natural isolates + engineered variants,all_reads,72,183
+natural isolates + engineered variants,all_reads,73,7
+natural isolates + engineered variants,all_reads,76,9
+natural isolates + engineered variants,all_reads,78,1
+natural isolates + engineered variants,all_reads,79,279
+natural isolates + engineered variants,all_reads,80,19
+natural isolates + engineered variants,all_reads,81,16
+natural isolates + engineered variants,all_reads,82,21
+natural isolates + engineered variants,all_reads,83,6
+natural isolates + engineered variants,all_reads,84,41
+natural isolates + engineered variants,all_reads,85,1
+natural isolates + engineered variants,all_reads,86,41
+natural isolates + engineered variants,all_reads,87,480
+natural isolates + engineered variants,all_reads,88,850
+natural isolates + engineered variants,all_reads,89,352
+natural isolates + engineered variants,all_reads,91,3
+natural isolates + engineered variants,all_reads,93,4
+natural isolates + engineered variants,all_reads,94,53
+natural isolates + engineered variants,all_reads,95,3
+natural isolates + engineered variants,all_reads,96,162
+natural isolates + engineered variants,all_reads,97,41
+natural isolates + engineered variants,all_reads,98,89
+natural isolates + engineered variants,umi_only,-77,1
+natural isolates + engineered variants,umi_only,-76,5
+natural isolates + engineered variants,umi_only,-73,1
+natural isolates + engineered variants,umi_only,-65,3
+natural isolates + engineered variants,umi_only,-64,2
+natural isolates + engineered variants,umi_only,-63,2
+natural isolates + engineered variants,umi_only,-62,26
+natural isolates + engineered variants,umi_only,-61,3
+natural isolates + engineered variants,umi_only,-59,11
+natural isolates + engineered variants,umi_only,-58,96
+natural isolates + engineered variants,umi_only,-57,90
+natural isolates + engineered variants,umi_only,-56,28
+natural isolates + engineered variants,umi_only,-54,1
+natural isolates + engineered variants,umi_only,-53,2
+natural isolates + engineered variants,umi_only,-52,2
+natural isolates + engineered variants,umi_only,-51,16
+natural isolates + engineered variants,umi_only,-49,2
+natural isolates + engineered variants,umi_only,-48,1
+natural isolates + engineered variants,umi_only,-47,1
+natural isolates + engineered variants,umi_only,-46,4
+natural isolates + engineered variants,umi_only,-45,1
+natural isolates + engineered variants,umi_only,-44,12
+natural isolates + engineered variants,umi_only,-43,1
+natural isolates + engineered variants,umi_only,-41,4
+natural isolates + engineered variants,umi_only,-40,5
+natural isolates + engineered variants,umi_only,-39,8
+natural isolates + engineered variants,umi_only,-37,1
+natural isolates + engineered variants,umi_only,-34,2
+natural isolates + engineered variants,umi_only,-32,1
+natural isolates + engineered variants,umi_only,-31,19
+natural isolates + engineered variants,umi_only,-30,25
+natural isolates + engineered variants,umi_only,-29,41
+natural isolates + engineered variants,umi_only,-28,39
+natural isolates + engineered variants,umi_only,-27,16
+natural isolates + engineered variants,umi_only,-22,13
+natural isolates + engineered variants,umi_only,-21,6
+natural isolates + engineered variants,umi_only,-20,2
+natural isolates + engineered variants,umi_only,-18,1
+natural isolates + engineered variants,umi_only,-17,1
+natural isolates + engineered variants,umi_only,-14,1
+natural isolates + engineered variants,umi_only,-13,1
+natural isolates + engineered variants,umi_only,-12,1
+natural isolates + engineered variants,umi_only,-10,7
+natural isolates + engineered variants,umi_only,-9,1
+natural isolates + engineered variants,umi_only,-8,5
+natural isolates + engineered variants,umi_only,-6,5
+natural isolates + engineered variants,umi_only,-4,14
+natural isolates + engineered variants,umi_only,-3,17
+natural isolates + engineered variants,umi_only,-2,1420
+natural isolates + engineered variants,umi_only,-1,7833
+natural isolates + engineered variants,umi_only,0,3445
+natural isolates + engineered variants,umi_only,1,2026
+natural isolates + engineered variants,umi_only,2,1497
+natural isolates + engineered variants,umi_only,3,7479
+natural isolates + engineered variants,umi_only,4,589
+natural isolates + engineered variants,umi_only,5,83
+natural isolates + engineered variants,umi_only,6,4
+natural isolates + engineered variants,umi_only,7,3
+natural isolates + engineered variants,umi_only,8,16
+natural isolates + engineered variants,umi_only,9,19
+natural isolates + engineered variants,umi_only,10,10
+natural isolates + engineered variants,umi_only,12,6
+natural isolates + engineered variants,umi_only,13,39
+natural isolates + engineered variants,umi_only,14,21
+natural isolates + engineered variants,umi_only,16,10
+natural isolates + engineered variants,umi_only,17,7
+natural isolates + engineered variants,umi_only,18,10
+natural isolates + engineered variants,umi_only,19,12
+natural isolates + engineered variants,umi_only,20,8
+natural isolates + engineered variants,umi_only,21,6
+natural isolates + engineered variants,umi_only,22,2
+natural isolates + engineered variants,umi_only,23,20
+natural isolates + engineered variants,umi_only,24,19
+natural isolates + engineered variants,umi_only,25,2
+natural isolates + engineered variants,umi_only,26,1
+natural isolates + engineered variants,umi_only,28,7
+natural isolates + engineered variants,umi_only,29,15
+natural isolates + engineered variants,umi_only,30,66
+natural isolates + engineered variants,umi_only,31,258
+natural isolates + engineered variants,umi_only,32,56
+natural isolates + engineered variants,umi_only,33,32
+natural isolates + engineered variants,umi_only,34,83
+natural isolates + engineered variants,umi_only,35,3
+natural isolates + engineered variants,umi_only,36,4
+natural isolates + engineered variants,umi_only,40,2
+natural isolates + engineered variants,umi_only,44,1
+natural isolates + engineered variants,umi_only,48,2
+natural isolates + engineered variants,umi_only,49,2
+natural isolates + engineered variants,umi_only,50,7
+natural isolates + engineered variants,umi_only,52,4
+natural isolates + engineered variants,umi_only,53,21
+natural isolates + engineered variants,umi_only,54,21
+natural isolates + engineered variants,umi_only,62,2
+natural isolates + engineered variants,umi_only,66,2
+natural isolates + engineered variants,umi_only,67,1
+natural isolates + engineered variants,umi_only,68,8
+natural isolates + engineered variants,umi_only,69,5
+natural isolates + engineered variants,umi_only,70,3
+natural isolates + engineered variants,umi_only,72,6
+natural isolates + engineered variants,umi_only,73,5
+natural isolates + engineered variants,umi_only,76,4
+natural isolates + engineered variants,umi_only,78,1
+natural isolates + engineered variants,umi_only,79,4
+natural isolates + engineered variants,umi_only,80,1
+natural isolates + engineered variants,umi_only,81,1
+natural isolates + engineered variants,umi_only,82,3
+natural isolates + engineered variants,umi_only,83,2
+natural isolates + engineered variants,umi_only,84,3
+natural isolates + engineered variants,umi_only,85,1
+natural isolates + engineered variants,umi_only,86,5
+natural isolates + engineered variants,umi_only,87,26
+natural isolates + engineered variants,umi_only,88,48
+natural isolates + engineered variants,umi_only,89,31
+natural isolates + engineered variants,umi_only,91,2
+natural isolates + engineered variants,umi_only,93,4
+natural isolates + engineered variants,umi_only,94,4
+natural isolates + engineered variants,umi_only,95,3
+natural isolates + engineered variants,umi_only,96,12
+natural isolates + engineered variants,umi_only,97,4
+natural isolates + engineered variants,umi_only,98,26
