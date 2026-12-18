@@ -10,10 +10,7 @@ produced with this pipeline, then restricted to HIV oligos by the filter in
 are committed under `Analysis/`.
 
 <!-- BEFORE RELEASE — delete once done:
-  1. Decide whether the OL53 library files (reference FASTA, control FASTAs,
-     tile_proj_map.tsv) are committed here or obtained from GEO; update the
-     Inputs table.
-  2. Check that the sample file names in GEO match column 1 of each acc_id.txt.
+  1. Check that the sample file names in GEO match column 1 of each acc_id.txt.
 -->
 
 ## Runs
@@ -63,13 +60,30 @@ Outputs land in `results/`:
 
 ## Inputs
 
-None of the inputs are committed.
+None of the inputs are committed: every file the pipeline reads is deposited in
+NCBI GEO under accession
+**[GSE326900](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326900)**,
+as sample records for the reads and as supplementary files on the series record
+for the library definition. Download them into the layout below before running.
+
+> **Note for reviewers and editors.** GSE326900 is private until its scheduled
+> release on **1 April 2027**. Use the secure reviewer token supplied with the
+> manuscript to access it before then.
 
 | File | Place at | Obtain from |
 | --- | --- | --- |
 | Sample reads, named as in column 1 of `acc_id.txt` | `data/samples/` | [GEO GSE326900](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326900) |
 | Barcode–oligo association reads `OL53_r1.fastq.gz`, `OL53_r2.fastq.gz` | `data/library/` | GEO GSE326900 |
-| `OL53_reference.fasta.gz`, `exp.fasta.gz`, `negCtrl.fasta.gz`, `posCtrl.fasta.gz`, `tile_proj_map.tsv` | `data/library/` | *to be decided* |
+| `OL53_reference.fasta.gz` (1.0 MB) | `data/library/` | GEO GSE326900 |
+| `tile_proj_map.tsv` (5.7 MB) | `data/library/` | GEO GSE326900 |
+
+The per-project FASTAs (`exp.fasta.gz`, `negCtrl.fasta.gz`,
+`posCtrl.fasta.gz`) are **not** inputs — the model step derives them from
+`OL53_reference.fasta.gz` and `tile_proj_map.tsv` with
+[`scripts/map_oligos_proj.py`](scripts/map_oligos_proj.py), writing them into
+the model's input directory. `settings.sh` still defines `EXP_FASTA`,
+`NEG_FASTA` and `POS_FASTA`; those variables are vestigial and nothing reads
+them. Only `NEG_CTRL` and `POS_CTRL`, the group *names*, are used.
 
 ## Provenance
 
@@ -88,6 +102,7 @@ directory's code exactly.
 | `src/04_MPRA_compare/compare.r` | Sample names in `comparisons.tsv` are not whitespace-trimmed. |
 | `setup.sh` | Interactive prompts removed, since the configurations here are prewritten. |
 | `src/01_MPRA_match/run_match.sh` | Trailing newline only. |
+| `data/library/README.md`, `data/samples/README.md` | Rewritten to name this paper's OL53 files and point at GEO GSE326900, in place of the lab pipeline's generic OL49/A549 examples. Documentation only; not covered by the patch, which carries code. |
 
 The configurations differ from those used on the cluster in these ways:
 - `BASE_DIR` locates itself, and `SCC_PROJ` and `CONDA_INIT` are placeholders.
